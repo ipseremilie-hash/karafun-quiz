@@ -79,21 +79,49 @@
             animation: float 3s ease-in-out infinite;
         }
         /* Fond photo de famille avec voile violet/sombre pour garder les scores lisibles */
-body {
-  background:
-    linear-gradient(rgba(22, 10, 44, 0.48), rgba(22, 10, 44, 0.62)),
-    url("./WhatsApp%20Image%202026-12-25%20at%2019.10.15.jpeg") center 18% / cover no-repeat fixed !important;
+/* Bandeau photo de famille dédié en haut, non flouté */
+.family-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(170px, 26vw, 290px);
+  margin-bottom: 1.25rem;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
-.card,
-.panel,
-.table-container,
-.chart-box,
-.leaderboard-card {
-  background-color: rgba(20, 12, 38, 0.56) !important;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+.family-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%; /* Cadrage sur les visages */
+  display: block;
 }
+
+.family-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 12, 31, 0.05) 0%,
+    rgba(18, 12, 31, 0.28) 65%,
+    rgba(18, 12, 31, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .family-banner {
+    height: 185px;
+    border-radius: 16px;
+  }
+  .family-banner img {
+    object-position: 50% 18%;
+  }
+}
+
 
     </style>
 </head>
