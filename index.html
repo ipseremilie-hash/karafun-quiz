@@ -67,7 +67,6 @@
             box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
             border-color: transparent;
         }
-        /* Scrollbar personnalisée */
         ::-webkit-scrollbar {
             height: 8px;
             width: 8px;
@@ -102,17 +101,22 @@
 
             <div class="text-center md:text-left relative z-10">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-3">
-                    🎤 Historique KaraFun • Hier (25 Déc. 2026)
+                    🎤 Historique KaraFun • 25 & 26 Déc. 2026
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-2">
                     La Grande Soirée <span class="gradient-text">Quiz KaraFun</span>
                 </h1>
                 <p class="text-purple-200/80 text-sm sm:text-base max-w-xl">
-                    8 quiz endiablés, 6 joueurs au taquet et des scores mémorables. Découvrez le grand classement, les stats cachées et les récompenses de la soirée !
+                    16 quiz endiablés sur 2 soirées, 6 joueurs au taquet et des scores mémorables. Filtrez par session ou comparez tout l'historique !
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+                <div id="session-filter" class="inline-flex rounded-2xl bg-black/30 p-1 border border-white/15">
+                    <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">Toutes (16)</button>
+                    <button onclick="setSessionFilter('2026-12-26')" data-session="2026-12-26" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">26 Déc. (8)</button>
+                    <button onclick="setSessionFilter('2026-12-25')" data-session="2026-12-25" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">25 Déc. (8)</button>
+                </div>
                 <button onclick="lancerConfettis()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-500 hover:from-amber-300 hover:to-pink-400 text-slate-950 font-bold shadow-lg shadow-pink-500/30 transform hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer">
                     <span>🎉</span> Lancer les confettis !
                 </button>
@@ -125,12 +129,10 @@
                 <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 flex items-center justify-center gap-2">
                     <span>🏆</span> Le Grand Podium Général
                 </h2>
-                <p class="text-purple-200/70 text-sm mt-1">Basé sur le cumul total des points sur les 8 quiz</p>
+                <p id="podium-subtitle" class="text-purple-200/70 text-sm mt-1">Basé sur le cumul total des points sur les 16 quiz</p>
             </div>
 
-            <div id="podium-container" class="flex flex-col md:flex-row items-end justify-center gap-4 sm:gap-6 max-w-4xl mx-auto pt-4">
-                <!-- Injecté par JS -->
-            </div>
+            <div id="podium-container" class="flex flex-col md:flex-row items-end justify-center gap-4 sm:gap-6 max-w-4xl mx-auto pt-4"></div>
         </section>
 
         <!-- Badges / Awards amusants -->
@@ -138,9 +140,7 @@
             <h2 class="text-2xl font-bold px-2 flex items-center gap-2">
                 <span>🎖️</span> Les Awards de la Soirée
             </h2>
-            <div id="awards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Injecté par JS -->
-            </div>
+            <div id="awards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- Classement Général Triable -->
@@ -180,14 +180,12 @@
                             </th>
                         </tr>
                     </thead>
-                    <tbody id="general-ranking-body" class="divide-y divide-white/5 text-sm sm:text-base">
-                        <!-- Injecté par JS -->
-                    </tbody>
+                    <tbody id="general-ranking-body" class="divide-y divide-white/5 text-sm sm:text-base"></tbody>
                 </table>
             </div>
         </section>
 
-        <!-- Détail par Quiz (Sélecteur interactif) -->
+        <!-- Détail par Quiz -->
         <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
             <div>
                 <h2 class="text-2xl font-bold flex items-center gap-2">
@@ -196,15 +194,8 @@
                 <p class="text-purple-200/70 text-sm">Sélectionnez un quiz pour afficher son classement et les écarts de points</p>
             </div>
 
-            <!-- Onglets des 8 quiz -->
-            <div id="quiz-tabs" class="flex flex-wrap gap-2">
-                <!-- Injecté par JS -->
-            </div>
-
-            <!-- Contenu du quiz sélectionné -->
-            <div id="quiz-detail-content" class="bg-black/20 rounded-2xl p-5 sm:p-6 border border-white/10 space-y-4">
-                <!-- Injecté par JS -->
-            </div>
+            <div id="quiz-tabs" class="flex flex-wrap gap-2"></div>
+            <div id="quiz-detail-content" class="bg-black/20 rounded-2xl p-5 sm:p-6 border border-white/10 space-y-4"></div>
         </section>
 
         <!-- Graphique d'évolution -->
@@ -216,9 +207,7 @@
                     </h2>
                     <p class="text-purple-200/70 text-sm">Cliquez sur un joueur ci-dessous pour le mettre en avant sur le graphique</p>
                 </div>
-                <div id="player-filter-pills" class="flex flex-wrap gap-2">
-                    <!-- Boutons filtre joueurs injectés par JS -->
-                </div>
+                <div id="player-filter-pills" class="flex flex-wrap gap-2"></div>
             </div>
 
             <div class="relative w-full h-80 sm:h-96 bg-black/20 rounded-2xl p-3 sm:p-4 border border-white/10">
@@ -240,75 +229,42 @@
 
             <div class="overflow-x-auto">
                 <table class="w-full text-center border-collapse text-xs sm:text-sm">
-                    <thead id="matrix-head">
-                        <!-- Injecté par JS -->
-                    </thead>
-                    <tbody id="matrix-body" class="divide-y divide-white/5">
-                        <!-- Injecté par JS -->
-                    </tbody>
+                    <thead id="matrix-head"></thead>
+                    <tbody id="matrix-body" class="divide-y divide-white/5"></tbody>
                 </table>
             </div>
         </section>
 
         <!-- Pied de page -->
-        <footer class="text-center text-purple-200/50 text-xs pb-6">
-            Généré avec bonne humeur à partir de votre historique KaraFun • 8 quiz • 6 joueurs
+        <footer id="footer-summary" class="text-center text-purple-200/50 text-xs pb-6">
+            Généré avec bonne humeur à partir de votre historique KaraFun • 16 quiz • 6 joueurs
         </footer>
     </div>
 
     <script>
         // ==========================================
-        // 1. DONNÉES EXACTES DES 8 QUIZ KARAFUN
+        // 1. DONNÉES DES QUIZ KARAFUN (25 & 26 DÉC.)
         // ==========================================
         const quizData = [
-            {
-                id: 1,
-                titre: "Reprises Originales",
-                emoji: "🎸",
-                scores: { "Lionel": 1767, "Émilie": 1525, "tomtom": 1460, "Jojo": 1245, "Coco": 963, "Hugo leplusfort": 740 }
-            },
-            {
-                id: 2,
-                titre: "Britpop",
-                emoji: "🇬🇧",
-                scores: { "Coco": 1350, "Émilie": 850, "Lionel": 600, "tomtom": 450, "Jojo": 350, "Hugo leplusfort": 300 }
-            },
-            {
-                id: 3,
-                titre: "Halloween",
-                emoji: "🎃",
-                scores: { "Émilie": 2238, "tomtom": 1992, "Coco": 1600, "Lionel": 1138, "Hugo leplusfort": 1058, "Jojo": 500 }
-            },
-            {
-                id: 4,
-                titre: "Nouvel An",
-                emoji: "🎆",
-                scores: { "Émilie": 2030, "tomtom": 1770, "Jojo": 1350, "Lionel": 1140, "Coco": 1060, "Hugo leplusfort": 450 }
-            },
-            {
-                id: 5,
-                titre: "Chanteuses françaises",
-                emoji: "🎤",
-                scores: { "Émilie": 2718, "Coco": 2666, "Lionel": 2233, "Jojo": 1475, "tomtom": 1373, "Hugo leplusfort": 1163 }
-            },
-            {
-                id: 6,
-                titre: "Variété française",
-                emoji: "🇫🇷",
-                scores: { "tomtom": 2132, "Émilie": 2100, "Lionel": 1816, "Coco": 1393, "Jojo": 1085, "Hugo leplusfort": 150 }
-            },
-            {
-                id: 7,
-                titre: "2026",
-                emoji: "✨",
-                scores: { "Lionel": 2000, "Coco": 1588, "Hugo leplusfort": 1300, "Émilie": 900, "tomtom": 788, "Jojo": 600 }
-            },
-            {
-                id: 8,
-                titre: "Chansons incontournables",
-                emoji: "🔥",
-                scores: { "Lionel": 2020, "Émilie": 2017, "tomtom": 1977, "Coco": 1779, "Hugo leplusfort": 1480, "Jojo": 878 }
-            }
+            // 25 Décembre 2026
+            { id: 1, date: "2026-12-25", titre: "Reprises Originales", emoji: "🎸", scores: { "Lionel": 1767, "Émilie": 1525, "tomtom": 1460, "Jojo": 1245, "Coco": 963, "Hugo leplusfort": 740 } },
+            { id: 2, date: "2026-12-25", titre: "Britpop", emoji: "🇬🇧", scores: { "Coco": 1350, "Émilie": 850, "Lionel": 600, "tomtom": 450, "Jojo": 350, "Hugo leplusfort": 300 } },
+            { id: 3, date: "2026-12-25", titre: "Halloween", emoji: "🎃", scores: { "Émilie": 2238, "tomtom": 1992, "Coco": 1600, "Lionel": 1138, "Hugo leplusfort": 1058, "Jojo": 500 } },
+            { id: 4, date: "2026-12-25", titre: "Nouvel An", emoji: "🎆", scores: { "Émilie": 2030, "tomtom": 1770, "Jojo": 1350, "Lionel": 1140, "Coco": 1060, "Hugo leplusfort": 450 } },
+            { id: 5, date: "2026-12-25", titre: "Chanteuses françaises", emoji: "🎤", scores: { "Émilie": 2718, "Coco": 2666, "Lionel": 2233, "Jojo": 1475, "tomtom": 1373, "Hugo leplusfort": 1163 } },
+            { id: 6, date: "2026-12-25", titre: "Variété française", emoji: "🇫🇷", scores: { "tomtom": 2132, "Émilie": 2100, "Lionel": 1816, "Coco": 1393, "Jojo": 1085, "Hugo leplusfort": 150 } },
+            { id: 7, date: "2026-12-25", titre: "2026", emoji: "✨", scores: { "Lionel": 2000, "Coco": 1588, "Hugo leplusfort": 1300, "Émilie": 900, "tomtom": 788, "Jojo": 600 } },
+            { id: 8, date: "2026-12-25", titre: "Chansons incontournables", emoji: "🔥", scores: { "Lionel": 2020, "Émilie": 2017, "tomtom": 1977, "Coco": 1779, "Hugo leplusfort": 1480, "Jojo": 878 } },
+
+            // 26 Décembre 2026
+            { id: 9, date: "2026-12-26", titre: "2000 en France", emoji: "💿", scores: { "tomtom": 2263, "Lionel": 1850, "Émilie": 1613, "Jojo": 1567, "Coco": 1125, "Hugo leplusfort": 283 } },
+            { id: 10, date: "2026-12-26", titre: "Tubes des années 80", emoji: "📻", scores: { "Émilie": 1900, "tomtom": 1375, "Coco": 1245, "Hugo leplusfort": 1160, "Lionel": 1080, "Jojo": 740 } },
+            { id: 11, date: "2026-12-26", titre: "Girls Power", emoji: "💃", scores: { "tomtom": 2234, "Lionel": 1896, "Émilie": 1746, "Coco": 988, "Hugo leplusfort": 700, "Jojo": 638 } },
+            { id: 12, date: "2026-12-26", titre: "Guitar Heroes", emoji: "🤘", scores: { "Émilie": 3260, "tomtom": 2648, "Coco": 2586, "Lionel": 2487, "Jojo": 2221, "Hugo leplusfort": 1300 } },
+            { id: 13, date: "2026-12-26", titre: "Les Michel", emoji: "🎹", scores: { "Émilie": 2346, "Lionel": 2275, "Coco": 1880, "Jojo": 1488, "tomtom": 1480, "Hugo leplusfort": 1033 } },
+            { id: 14, date: "2026-12-26", titre: "C'est l'été !", emoji: "☀️", scores: { "tomtom": 2408, "Émilie": 1893, "Lionel": 1826, "Jojo": 1700, "Coco": 1566, "Hugo leplusfort": 1135 } },
+            { id: 15, date: "2026-12-26", titre: "Claude François", emoji: "🕺", scores: { "tomtom": 3280, "Lionel": 2313, "Émilie": 1890, "Hugo leplusfort": 1625, "Jojo": 1520, "Coco": 1448 } },
+            { id: 16, date: "2026-12-26", titre: "Faisons la fête !", emoji: "🥳", scores: { "tomtom": 3052, "Lionel": 2510, "Coco": 2446, "Émilie": 1929, "Hugo leplusfort": 1727, "Jojo": 1340 } }
         ];
 
         const playerColors = {
@@ -320,7 +276,7 @@
             "Hugo leplusfort": "#fb923c"
         };
 
-               const playerAvatars = {
+        const playerAvatars = {
             "Émilie": "./emilie.jpeg",
             "Lionel": "./lionel.jpeg",
             "Coco": "./coco.jpeg",
@@ -329,6 +285,28 @@
             "Hugo leplusfort": "./hugo.jpeg"
         };
 
+        const playersList = Object.keys(playerColors);
+
+        let selectedSession = 'all';
+        let currentSortKey = 'total';
+        let currentSortDir = 'desc';
+        let selectedQuizId = 9; // Premier quiz du 26 déc. par défaut
+        let highlightedPlayer = null;
+        let chartInstance = null;
+
+        function getFilteredQuizzes() {
+            if (selectedSession === 'all') return quizData;
+            return quizData.filter(q => q.date === selectedSession);
+        }
+
+        function setSessionFilter(session) {
+            selectedSession = session;
+            const filtered = getFilteredQuizzes();
+            if (!filtered.some(q => q.id === selectedQuizId)) {
+                selectedQuizId = filtered[0].id;
+            }
+            renderAll();
+        }
 
         function renderAvatar(nom, sizeClass = "w-8 h-8") {
             const src = playerAvatars[nom] || "";
@@ -343,12 +321,7 @@
             `;
         }
 
-        const playersList = Object.keys(playerColors);
-
-        // ==========================================
-        // 2. CALCULS STATISTIQUES
-        // ==========================================
-        function calculerStats() {
+        function calculerStats(quizzes) {
             const stats = {};
             playersList.forEach(p => {
                 stats[p] = {
@@ -368,10 +341,8 @@
                 };
             });
 
-            quizData.forEach(quiz => {
-                const ranking = Object.entries(quiz.scores)
-                    .sort((a, b) => b[1] - a[1]);
-
+            quizzes.forEach(quiz => {
+                const ranking = Object.entries(quiz.scores).sort((a, b) => b[1] - a[1]);
                 ranking.forEach(([nom, score], idx) => {
                     const rang = idx + 1;
                     const s = stats[nom];
@@ -380,71 +351,49 @@
                     s.rangs.push(rang);
                     if (rang === 1) s.victoires++;
                     if (rang <= 3) s.podiums++;
-                    if (score > s.max) {
-                        s.max = score;
-                        s.maxQuiz = quiz.titre;
-                    }
-                    if (score < s.min) {
-                        s.min = score;
-                        s.minQuiz = quiz.titre;
-                    }
+                    if (score > s.max) { s.max = score; s.maxQuiz = quiz.titre; }
+                    if (score < s.min) { s.min = score; s.minQuiz = quiz.titre; }
                 });
             });
 
             return Object.values(stats).map(s => {
-                s.moyenne = Math.round(s.total / quizData.length);
+                s.moyenne = Math.round(s.total / quizzes.length);
                 const variance = s.scores.reduce((acc, val) => acc + Math.pow(val - s.moyenne, 2), 0) / s.scores.length;
                 s.ecartType = Math.round(Math.sqrt(variance));
                 return s;
             });
         }
 
-        const playersStats = calculerStats();
-        let currentSortKey = 'total';
-        let currentSortDir = 'desc';
-        let selectedQuizId = 1;
-        let highlightedPlayer = null;
-        let chartInstance = null;
-
-        // ==========================================
-        // 3. CONFETTIS
-        // ==========================================
         function lancerConfettis() {
             if (typeof confetti !== 'function') return;
-            const duration = 2200;
+            const duration = 2000;
             const end = Date.now() + duration;
-
             (function frame() {
-                confetti({
-                    particleCount: 4,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0 },
-                    colors: ['#ff4da6', '#fbbf24', '#c084fc', '#38bdf8']
-                });
-                confetti({
-                    particleCount: 4,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 1 },
-                    colors: ['#ff4da6', '#fbbf24', '#c084fc', '#38bdf8']
-                });
-                if (Date.now() < end) {
-                    requestAnimationFrame(frame);
-                }
+                confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4da6', '#fbbf24', '#c084fc', '#38bdf8'] });
+                confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4da6', '#fbbf24', '#c084fc', '#38bdf8'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
             }());
         }
 
-        // ==========================================
-        // 4. RENDU DU PODIUM
-        // ==========================================
-        function renderPodium() {
-            const top3 = [...playersStats].sort((a, b) => b.total - a.total).slice(0, 3);
-            const [first, second, third] = top3;
-            const container = document.getElementById('podium-container');
+        function renderSessionButtons() {
+            document.querySelectorAll('.session-btn').forEach(btn => {
+                const active = btn.dataset.session === selectedSession;
+                btn.className = `session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                    active ? 'tab-active' : 'text-purple-100 hover:bg-white/10'
+                }`;
+            });
+        }
 
-            container.innerHTML = `
-                <!-- 2ème place -->
+        function renderPodium(quizzes, playersStats) {
+            const label = selectedSession === 'all'
+                ? `Basé sur le cumul total des points sur les ${quizzes.length} quiz`
+                : selectedSession === '2026-12-26'
+                    ? 'Session du samedi 26 décembre 2026 (8 quiz)'
+                    : 'Session du vendredi 25 décembre 2026 (8 quiz)';
+            document.getElementById('podium-subtitle').textContent = label;
+
+            const [first, second, third] = [...playersStats].sort((a, b) => b.total - a.total).slice(0, 3);
+            document.getElementById('podium-container').innerHTML = `
                 <div class="podium-2 rounded-3xl p-5 w-full md:w-1/3 text-center order-2 md:order-1 transition transform hover:-translate-y-1">
                     <div class="text-3xl mb-2">🥈</div>
                     <div class="flex justify-center mb-2">${renderAvatar(second.nom, "w-16 h-16")}</div>
@@ -457,7 +406,6 @@
                     </div>
                 </div>
 
-                <!-- 1ère place -->
                 <div class="podium-1 rounded-3xl p-6 sm:p-7 w-full md:w-1/3 text-center order-1 md:order-2 md:pb-12 transition transform hover:-translate-y-2 relative">
                     <div class="text-4xl sm:text-5xl mb-2 animate-float">👑</div>
                     <div class="flex justify-center mb-3">${renderAvatar(first.nom, "w-20 h-20")}</div>
@@ -470,7 +418,6 @@
                     </div>
                 </div>
 
-                <!-- 3ème place -->
                 <div class="podium-3 rounded-3xl p-5 w-full md:w-1/3 text-center order-3 transition transform hover:-translate-y-1">
                     <div class="text-3xl mb-2">🥉</div>
                     <div class="flex justify-center mb-2">${renderAvatar(third.nom, "w-16 h-16")}</div>
@@ -485,70 +432,25 @@
             `;
         }
 
-        // ==========================================
-        // 5. RENDU DES BADGES / AWARDS
-        // ==========================================
-        function renderAwards() {
+        function renderAwards(quizzes, playersStats) {
             const champ = [...playersStats].sort((a, b) => b.total - a.total)[0];
             const bestScore = [...playersStats].sort((a, b) => b.max - a.max)[0];
             const mostPodiums = [...playersStats].sort((a, b) => b.podiums - a.podiums || b.total - a.total)[0];
             const mostConsistent = [...playersStats].sort((a, b) => a.ecartType - b.ecartType)[0];
-            const tieVictoires = playersStats.filter(p => p.victoires === Math.max(...playersStats.map(x => x.victoires)));
+            const maxVict = Math.max(...playersStats.map(x => x.victoires));
+            const tieVictoires = playersStats.filter(p => p.victoires === maxVict);
             const biggestGap = [...playersStats].sort((a, b) => (b.max - b.min) - (a.max - a.min))[0];
 
             const awards = [
-                {
-                    emoji: "👑",
-                    titre: "Leader des Quiz",
-                    gagnant: champ.nom,
-                    desc: `En tête avec ${champ.total.toLocaleString('fr-FR')} points cumulés !`,
-                    border: "border-amber-400/40",
-                    bg: "from-amber-500/20 to-pink-500/10"
-                },
-                {
-                    emoji: "🚀",
-                    titre: "Score Stratosphérique",
-                    gagnant: bestScore.nom,
-                    desc: `Record absolu de la soirée : ${bestScore.max} pts sur « ${bestScore.maxQuiz} » !`,
-                    border: "border-pink-400/40",
-                    bg: "from-pink-500/20 to-purple-500/10"
-                },
-                {
-                    emoji: "🔥",
-                    titre: "Serial Winners",
-                    gagnant: tieVictoires.map(p => p.nom).join(" & "),
-                    desc: `${tieVictoires[0].victoires} victoires chacun sur les 8 quiz joués !`,
-                    border: "border-purple-400/40",
-                    bg: "from-purple-500/20 to-indigo-500/10"
-                },
-                {
-                    emoji: "🎯",
-                    titre: "Métronome (Régularité)",
-                    gagnant: mostConsistent.nom,
-                    desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts) : toujours au niveau !`,
-                    border: "border-sky-400/40",
-                    bg: "from-sky-500/20 to-cyan-500/10"
-                },
-                {
-                    emoji: "🥇",
-                    titre: "Abonné(e) au Podium",
-                    gagnant: mostPodiums.nom,
-                    desc: `${mostPodiums.podiums} podiums sur 8 quiz possibles !`,
-                    border: "border-emerald-400/40",
-                    bg: "from-emerald-500/20 to-teal-500/10"
-                },
-                {
-                    emoji: "🎢",
-                    titre: "Montagnes Russes",
-                    gagnant: biggestGap.nom,
-                    desc: `Un écart de ${(biggestGap.max - biggestGap.min)} pts entre son meilleur (${biggestGap.max}) et son moins bon quiz (${biggestGap.min}).`,
-                    border: "border-orange-400/40",
-                    bg: "from-orange-500/20 to-rose-500/10"
-                }
+                { emoji: "👑", titre: "Leader des Quiz", gagnant: champ.nom, desc: `En tête avec ${champ.total.toLocaleString('fr-FR')} points cumulés !`, border: "border-amber-400/40", bg: "from-amber-500/20 to-pink-500/10" },
+                { emoji: "🚀", titre: "Score Stratosphérique", gagnant: bestScore.nom, desc: `Record : ${bestScore.max} pts sur « ${bestScore.maxQuiz} » !`, border: "border-pink-400/40", bg: "from-pink-500/20 to-purple-500/10" },
+                { emoji: "🔥", titre: "Serial Winners", gagnant: tieVictoires.map(p => p.nom).join(" & "), desc: `${maxVict} victoire(s) sur ${quizzes.length} quiz joués !`, border: "border-purple-400/40", bg: "from-purple-500/20 to-indigo-500/10" },
+                { emoji: "🎯", titre: "Métronome", gagnant: mostConsistent.nom, desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts).`, border: "border-sky-400/40", bg: "from-sky-500/20 to-cyan-500/10" },
+                { emoji: "🥇", titre: "Abonné(e) au Podium", gagnant: mostPodiums.nom, desc: `${mostPodiums.podiums} podiums sur ${quizzes.length} quiz !`, border: "border-emerald-400/40", bg: "from-emerald-500/20 to-teal-500/10" },
+                { emoji: "🎢", titre: "Montagnes Russes", gagnant: biggestGap.nom, desc: `Écart de ${biggestGap.max - biggestGap.min} pts (${biggestGap.min} à ${biggestGap.max}).`, border: "border-orange-400/40", bg: "from-orange-500/20 to-rose-500/10" }
             ];
 
-            const container = document.getElementById('awards-container');
-            container.innerHTML = awards.map(a => `
+            document.getElementById('awards-container').innerHTML = awards.map(a => `
                 <div class="glass-card rounded-2xl p-5 border ${a.border} bg-gradient-to-br ${a.bg} flex items-start gap-4 transition hover:scale-[1.02]">
                     <div class="text-4xl shrink-0">${a.emoji}</div>
                     <div>
@@ -560,41 +462,23 @@
             `).join('');
         }
 
-        // ==========================================
-        // 6. CLASSEMENT GÉNÉRAL TRIABLE
-        // ==========================================
-        const sortLabels = {
-            total: "Total de points",
-            moyenne: "Moyenne / quiz",
-            victoires: "Victoires (1er)",
-            podiums: "Podiums (Top 3)",
-            max: "Record sur un quiz"
-        };
+        const sortLabels = { total: "Total de points", moyenne: "Moyenne / quiz", victoires: "Victoires (1er)", podiums: "Podiums (Top 3)", max: "Record sur un quiz" };
 
         function trierClassement(key) {
-            if (currentSortKey === key) {
-                currentSortDir = currentSortDir === 'desc' ? 'asc' : 'desc';
-            } else {
-                currentSortKey = key;
-                currentSortDir = 'desc';
-            }
-            renderGeneralRanking();
+            if (currentSortKey === key) currentSortDir = currentSortDir === 'desc' ? 'asc' : 'desc';
+            else { currentSortKey = key; currentSortDir = 'desc'; }
+            renderAll();
         }
 
-        function renderGeneralRanking() {
-            const sorted = [...playersStats].sort((a, b) => {
-                const diff = a[currentSortKey] - b[currentSortKey];
-                return currentSortDir === 'desc' ? -diff : diff;
-            });
-
+        function renderGeneralRanking(playersStats) {
+            const sorted = [...playersStats].sort((a, b) => (a[currentSortKey] - b[currentSortKey]) * (currentSortDir === 'desc' ? -1 : 1));
             ['total', 'moyenne', 'victoires', 'podiums', 'max'].forEach(k => {
                 const el = document.getElementById(`sort-${k}`);
                 if (el) el.textContent = k === currentSortKey ? (currentSortDir === 'desc' ? '↓' : '↑') : '';
             });
             document.getElementById('current-sort-label').textContent = `${sortLabels[currentSortKey]} (${currentSortDir === 'desc' ? 'décroissant' : 'croissant'})`;
 
-            const tbody = document.getElementById('general-ranking-body');
-            tbody.innerHTML = sorted.map((p, idx) => {
+            document.getElementById('general-ranking-body').innerHTML = sorted.map((p, idx) => {
                 const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `<span class="text-purple-300/60 font-semibold">${idx + 1}</span>`;
                 return `
                     <tr class="hover:bg-white/5 transition">
@@ -607,12 +491,8 @@
                         </td>
                         <td class="py-4 px-4 font-extrabold text-amber-300">${p.total.toLocaleString('fr-FR')}</td>
                         <td class="py-4 px-4 text-purple-100">${p.moyenne.toLocaleString('fr-FR')} pts</td>
-                        <td class="py-4 px-4">
-                            <span class="px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-200 font-semibold text-xs">${p.victoires}</span>
-                        </td>
-                        <td class="py-4 px-4">
-                            <span class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200 font-semibold text-xs">${p.podiums}</span>
-                        </td>
+                        <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-200 font-semibold text-xs">${p.victoires}</span></td>
+                        <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200 font-semibold text-xs">${p.podiums}</span></td>
                         <td class="py-4 px-4">
                             <div class="font-semibold text-emerald-300">${p.max} pts</div>
                             <div class="text-[11px] text-purple-200/60">${p.maxQuiz}</div>
@@ -622,35 +502,33 @@
             }).join('');
         }
 
-        // ==========================================
-        // 7. SÉLECTEUR / DÉTAIL PAR QUIZ
-        // ==========================================
         function selectQuiz(id) {
             selectedQuizId = id;
-            renderQuizDetail();
+            renderQuizDetail(getFilteredQuizzes());
         }
 
-        function renderQuizDetail() {
-            const tabsEl = document.getElementById('quiz-tabs');
-            tabsEl.innerHTML = quizData.map(q => {
+        function renderQuizDetail(quizzes) {
+            document.getElementById('quiz-tabs').innerHTML = quizzes.map(q => {
                 const isActive = q.id === selectedQuizId;
+                const tag = q.date === '2026-12-26' ? '26/12' : '25/12';
                 return `
                     <button onclick="selectQuiz(${q.id})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer flex items-center gap-1.5 ${isActive ? 'tab-active' : 'bg-white/5 border-white/10 text-purple-100 hover:bg-white/10'}">
                         <span>${q.emoji}</span>
                         <span>${q.titre}</span>
+                        <span class="opacity-70 text-[11px]">(${tag})</span>
                     </button>
                 `;
             }).join('');
 
-            const quiz = quizData.find(q => q.id === selectedQuizId);
+            const quiz = quizzes.find(q => q.id === selectedQuizId) || quizzes[0];
             const sortedScores = Object.entries(quiz.scores).sort((a, b) => b[1] - a[1]);
             const maxPts = sortedScores[0][1];
 
-            const contentEl = document.getElementById('quiz-detail-content');
-            contentEl.innerHTML = `
+            document.getElementById('quiz-detail-content').innerHTML = `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
                     <h3 class="font-fun text-xl sm:text-2xl font-bold flex items-center gap-2">
                         <span>${quiz.emoji}</span> ${quiz.titre}
+                        <span class="text-xs font-sans font-normal text-purple-200/70">(${quiz.date === '2026-12-26' ? '26 Déc.' : '25 Déc.'})</span>
                     </h3>
                     <span class="text-xs text-amber-300 font-semibold bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 w-fit">
                         Vainqueur : ${sortedScores[0][0]} (${sortedScores[0][1]} pts)
@@ -681,29 +559,22 @@
             `;
         }
 
-        // ==========================================
-        // 8. TABLEAU CROISÉ RÉCAPITULATIF
-        // ==========================================
-        function renderMatrix() {
-            const head = document.getElementById('matrix-head');
-            const body = document.getElementById('matrix-body');
-
-            head.innerHTML = `
+        function renderMatrix(quizzes, playersStats) {
+            document.getElementById('matrix-head').innerHTML = `
                 <tr class="text-purple-200/80 border-b border-white/10 uppercase text-[11px]">
                     <th class="py-3 px-3 text-left sticky left-0 bg-[#2a0c3d] z-10">Joueur</th>
-                    ${quizData.map(q => `<th class="py-3 px-2" title="${q.titre}">${q.emoji}<br><span class="hidden lg:inline font-normal">${q.titre.split(' ')[0]}</span></th>`).join('')}
+                    ${quizzes.map(q => `<th class="py-3 px-2" title="${q.titre} (${q.date})">${q.emoji}<br><span class="hidden lg:inline font-normal">${q.titre.split(' ')[0]}</span></th>`).join('')}
                     <th class="py-3 px-3 text-amber-300 font-bold">Total</th>
                 </tr>
             `;
 
-            const quizExtremes = quizData.map(q => {
+            const extremes = quizzes.map(q => {
                 const vals = Object.values(q.scores);
                 return { max: Math.max(...vals), min: Math.min(...vals) };
             });
-
             const sortedPlayers = [...playersStats].sort((a, b) => b.total - a.total);
 
-            body.innerHTML = sortedPlayers.map(p => `
+            document.getElementById('matrix-body').innerHTML = sortedPlayers.map(p => `
                 <tr class="hover:bg-white/5 transition">
                     <td class="py-3 px-3 text-left font-bold sticky left-0 bg-[#240935] z-10 whitespace-nowrap">
                         <div class="flex items-center gap-2">
@@ -711,32 +582,28 @@
                             <span>${p.nom}</span>
                         </div>
                     </td>
-                    ${quizData.map((q, qIdx) => {
+                    ${quizzes.map((q, qIdx) => {
                         const score = q.scores[p.nom];
-                        const isMax = score === quizExtremes[qIdx].max;
-                        const isMin = score === quizExtremes[qIdx].min;
-                        let cellClass = "text-purple-100";
-                        if (isMax) cellClass = "bg-emerald-500/25 text-emerald-200 font-bold rounded-lg";
-                        else if (isMin) cellClass = "bg-rose-500/20 text-rose-200 font-semibold rounded-lg";
-                        return `<td class="py-3 px-2 ${cellClass}">${score}</td>`;
+                        const cls = score === extremes[qIdx].max
+                            ? "bg-emerald-500/25 text-emerald-200 font-bold rounded-lg"
+                            : score === extremes[qIdx].min
+                                ? "bg-rose-500/20 text-rose-200 font-semibold rounded-lg"
+                                : "text-purple-100";
+                        return `<td class="py-3 px-2 ${cls}">${score}</td>`;
                     }).join('')}
                     <td class="py-3 px-3 font-extrabold text-amber-300 whitespace-nowrap">${p.total.toLocaleString('fr-FR')}</td>
                 </tr>
             `).join('');
         }
 
-        // ==========================================
-        // 9. GRAPHIQUE D'ÉVOLUTION (CHART.JS)
-        // ==========================================
         function togglePlayerHighlight(nom) {
             highlightedPlayer = highlightedPlayer === nom ? null : nom;
             renderPlayerPills();
-            renderEvolutionChart();
+            renderEvolutionChart(getFilteredQuizzes());
         }
 
         function renderPlayerPills() {
-            const container = document.getElementById('player-filter-pills');
-            container.innerHTML = playersList.map(nom => {
+            document.getElementById('player-filter-pills').innerHTML = playersList.map(nom => {
                 const isSelected = highlightedPlayer === nom;
                 const isDimmed = highlightedPlayer !== null && !isSelected;
                 return `
@@ -748,19 +615,17 @@
             }).join('');
         }
 
-        function renderEvolutionChart() {
+        function renderEvolutionChart(quizzes) {
             const ctx = document.getElementById('evolutionChart').getContext('2d');
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
+            if (chartInstance) chartInstance.destroy();
 
-            const labels = quizData.map(q => `${q.emoji} ${q.titre}`);
+            const labels = quizzes.map(q => `${q.emoji} ${q.titre}`);
             const datasets = playersList.map(nom => {
                 const isFocused = highlightedPlayer === null || highlightedPlayer === nom;
                 const color = playerColors[nom];
                 return {
                     label: nom,
-                    data: quizData.map(q => q.scores[nom]),
+                    data: quizzes.map(q => q.scores[nom]),
                     borderColor: isFocused ? color : color + '25',
                     backgroundColor: isFocused ? color + '20' : 'transparent',
                     borderWidth: highlightedPlayer === nom ? 4 : (isFocused ? 2.5 : 1.5),
@@ -777,14 +642,9 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'index',
-                        intersect: false,
-                    },
+                    interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: {
-                            display: false
-                        },
+                        legend: { display: false },
                         tooltip: {
                             backgroundColor: 'rgba(18, 3, 31, 0.92)',
                             titleColor: '#fbbf24',
@@ -796,32 +656,30 @@
                         }
                     },
                     scales: {
-                        x: {
-                            ticks: { color: '#e9d5ff', font: { size: 11 } },
-                            grid: { color: 'rgba(255, 255, 255, 0.05)' }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            ticks: { color: '#e9d5ff' },
-                            grid: { color: 'rgba(255, 255, 255, 0.08)' }
-                        }
+                        x: { ticks: { color: '#e9d5ff', font: { size: 11 } }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                        y: { beginAtZero: true, ticks: { color: '#e9d5ff' }, grid: { color: 'rgba(255, 255, 255, 0.08)' } }
                     }
                 }
             });
         }
 
-        // ==========================================
-        // 10. INITIALISATION
-        // ==========================================
-        window.onload = function() {
-            renderPodium();
-            renderAwards();
-            renderGeneralRanking();
-            renderQuizDetail();
-            renderMatrix();
+        function renderAll() {
+            const quizzes = getFilteredQuizzes();
+            const stats = calculerStats(quizzes);
+            renderSessionButtons();
+            renderPodium(quizzes, stats);
+            renderAwards(quizzes, stats);
+            renderGeneralRanking(stats);
+            renderQuizDetail(quizzes);
+            renderMatrix(quizzes, stats);
             renderPlayerPills();
-            renderEvolutionChart();
+            renderEvolutionChart(quizzes);
+            document.getElementById('footer-summary').textContent =
+                `Généré avec bonne humeur à partir de votre historique KaraFun • ${quizzes.length} quiz affichés • 6 joueurs`;
+        }
 
+        window.onload = function() {
+            renderAll();
             setTimeout(lancerConfettis, 500);
         };
     </script>
