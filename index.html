@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soirée Quiz KaraFun • Bilan & Stats</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka pour le côté ludique -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js pour le graphique d'évolution -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Canvas Confetti pour la fête -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #4a0e4e 0%, #240736 45%, #12031f 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        h1, h2, h3, .font-fun {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .podium-1 {
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.35) 0%, rgba(217, 119, 6, 0.15) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.7);
+            box-shadow: 0 0 35px rgba(251, 191, 36, 0.25);
+        }
+        .podium-2 {
+            background: linear-gradient(180deg, rgba(226, 232, 240, 0.25) 0%, rgba(148, 163, 184, 0.1) 100%);
+            border: 2px solid rgba(226, 232, 240, 0.5);
+        }
+        .podium-3 {
+            background: linear-gradient(180deg, rgba(217, 119, 6, 0.28) 0%, rgba(146, 64, 14, 0.12) 100%);
+            border: 2px solid rgba(217, 119, 6, 0.55);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #ff4da6, #fbbf24, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+            border-color: transparent;
+        }
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(236, 72, 153, 0.5);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(236, 72, 153, 0.8);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8 antialiased selection:bg-pink-500 selection:text-white">
+
+    <div class="max-w-7xl mx-auto space-y-8">
+        
+        <!-- En-tête festif -->
+        <header class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="text-center md:text-left relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-3">
+                    🎤 Historique KaraFun • Hier (25 Déc. 2026)
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-2">
+                    La Grande Soirée <span class="gradient-text">Quiz KaraFun</span>
+                </h1>
+                <p class="text-purple-200/80 text-sm sm:text-base max-w-xl">
+                    8 quiz endiablés, 6 joueurs au taquet et des scores mémorables. Découvrez le grand classement, les stats cachées et les récompenses de la soirée !
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+                <button onclick="lancerConfettis()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-500 hover:from-amber-300 hover:to-pink-400 text-slate-950 font-bold shadow-lg shadow-pink-500/30 transform hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                    <span>🎉</span> Lancer les confettis !
+                </button>
+            </div>
+        </header>
+
+        <!-- Podium Général -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 flex items-center justify-center gap-2">
+                    <span>🏆</span> Le Grand Podium Général
+                </h2>
+                <p class="text-purple-200/70 text-sm mt-1">Basé sur le cumul total des points sur les 8 quiz</p>
+            </div>
+
+            <div id="podium-container" class="flex flex-col md:flex-row items-end justify-center gap-4 sm:gap-6 max-w-4xl mx-auto pt-4">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- Badges / Awards amusants -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-bold px-2 flex items-center gap-2">
+                <span>🎖️</span> Les Awards de la Soirée
+            </h2>
+            <div id="awards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- Classement Général Triable -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span>📊</span> Classement Général
+                    </h2>
+                    <p class="text-purple-200/70 text-sm">Cliquez sur un en-tête de colonne pour trier le tableau</p>
+                </div>
+                <div class="text-xs text-purple-200/60 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10">
+                    Tri actuel : <span id="current-sort-label" class="text-amber-300 font-semibold">Total de points</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-xs uppercase tracking-wider text-purple-200/80 border-b border-white/10">
+                            <th class="py-3 px-4">Rang</th>
+                            <th class="py-3 px-4">Joueur</th>
+                            <th class="py-3 px-4 cursor-pointer hover:text-amber-300 transition select-none" onclick="trierClassement('total')">
+                                Total pts <span id="sort-total">↓</span>
+                            </th>
+                            <th class="py-3 px-4 cursor-pointer hover:text-amber-300 transition select-none" onclick="trierClassement('moyenne')">
+                                Moyenne / quiz <span id="sort-moyenne"></span>
+                            </th>
+                            <th class="py-3 px-4 cursor-pointer hover:text-amber-300 transition select-none" onclick="trierClassement('victoires')">
+                                Victoires (1er) <span id="sort-victoires"></span>
+                            </th>
+                            <th class="py-3 px-4 cursor-pointer hover:text-amber-300 transition select-none" onclick="trierClassement('podiums')">
+                                Podiums (Top 3) <span id="sort-podiums"></span>
+                            </th>
+                            <th class="py-3 px-4 cursor-pointer hover:text-amber-300 transition select-none" onclick="trierClassement('max')">
+                                Record <span id="sort-max"></span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="general-ranking-body" class="divide-y divide-white/5 text-sm sm:text-base">
+                        <!-- Injecté par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Détail par Quiz (Sélecteur interactif) -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <span>🎯</span> Détail par Quiz
+                </h2>
+                <p class="text-purple-200/70 text-sm">Sélectionnez un quiz pour afficher son classement et les écarts de points</p>
+            </div>
+
+            <!-- Onglets des 8 quiz -->
+            <div id="quiz-tabs" class="flex flex-wrap gap-2">
+                <!-- Injecté par JS -->
+            </div>
+
+            <!-- Contenu du quiz sélectionné -->
+            <div id="quiz-detail-content" class="bg-black/20 rounded-2xl p-5 sm:p-6 border border-white/10 space-y-4">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- Graphique d'évolution -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span>📈</span> Évolution des Scores
+                    </h2>
+                    <p class="text-purple-200/70 text-sm">Cliquez sur un joueur ci-dessous pour le mettre en avant sur le graphique</p>
+                </div>
+                <div id="player-filter-pills" class="flex flex-wrap gap-2">
+                    <!-- Boutons filtre joueurs injectés par JS -->
+                </div>
+            </div>
+
+            <div class="relative w-full h-80 sm:h-96 bg-black/20 rounded-2xl p-3 sm:p-4 border border-white/10">
+                <canvas id="evolutionChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Tableau croisé récapitulatif -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div>
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <span>🗂️</span> Tableau Croisé Récapitulatif
+                </h2>
+                <p class="text-purple-200/70 text-sm">
+                    <span class="inline-block w-3 h-3 rounded bg-emerald-500/40 border border-emerald-400 mr-1 align-middle"></span> Meilleur score du quiz &nbsp;&bull;&nbsp;
+                    <span class="inline-block w-3 h-3 rounded bg-rose-500/30 border border-rose-400 mr-1 align-middle"></span> Plus petit score du quiz
+                </p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse text-xs sm:text-sm">
+                    <thead id="matrix-head">
+                        <!-- Injecté par JS -->
+                    </thead>
+                    <tbody id="matrix-body" class="divide-y divide-white/5">
+                        <!-- Injecté par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pied de page -->
+        <footer class="text-center text-purple-200/50 text-xs pb-6">
+            Généré avec bonne humeur à partir de votre historique KaraFun • 8 quiz • 6 joueurs
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DONNÉES EXACTES DES 8 QUIZ KARAFUN
+        // ==========================================
+        const quizData = [
+            {
+                id: 1,
+                titre: "Reprises Originales",
+                emoji: "🎸",
+                scores: { "Lionel": 1767, "Émilie": 1525, "tomtom": 1460, "Jojo": 1245, "Coco": 963, "Hugo leplusfort": 740 }
+            },
+            {
+                id: 2,
+                titre: "Britpop",
+                emoji: "🇬🇧",
+                scores: { "Coco": 1350, "Émilie": 850, "Lionel": 600, "tomtom": 450, "Jojo": 350, "Hugo leplusfort": 300 }
+            },
+            {
+                id: 3,
+                titre: "Halloween",
+                emoji: "🎃",
+                scores: { "Émilie": 2238, "tomtom": 1992, "Coco": 1600, "Lionel": 1138, "Hugo leplusfort": 1058, "Jojo": 500 }
+            },
+            {
+                id: 4,
+                titre: "Nouvel An",
+                emoji: "🎆",
+                scores: { "Émilie": 2030, "tomtom": 1770, "Jojo": 1350, "Lionel": 1140, "Coco": 1060, "Hugo leplusfort": 450 }
+            },
+            {
+                id: 5,
+                titre: "Chanteuses françaises",
+                emoji: "🎤",
+                scores: { "Émilie": 2718, "Coco": 2666, "Lionel": 2233, "Jojo": 1475, "tomtom": 1373, "Hugo leplusfort": 1163 }
+            },
+            {
+                id: 6,
+                titre: "Variété française",
+                emoji: "🇫🇷",
+                scores: { "tomtom": 2132, "Émilie": 2100, "Lionel": 1816, "Coco": 1393, "Jojo": 1085, "Hugo leplusfort": 150 }
+            },
+            {
+                id: 7,
+                titre: "2026",
+                emoji: "✨",
+                scores: { "Lionel": 2000, "Coco": 1588, "Hugo leplusfort": 1300, "Émilie": 900, "tomtom": 788, "Jojo": 600 }
+            },
+            {
+                id: 8,
+                titre: "Chansons incontournables",
+                emoji: "🔥",
+                scores: { "Lionel": 2020, "Émilie": 2017, "tomtom": 1977, "Coco": 1779, "Hugo leplusfort": 1480, "Jojo": 878 }
+            }
+        ];
+
+        const playerColors = {
+            "Émilie": "#ff4da6",        // Rose KaraFun
+            "Lionel": "#fbbf24",        // Jaune doré
+            "Coco": "#34d399",          // Vert émeraude
+            "tomtom": "#38bdf8",        // Bleu ciel
+            "Jojo": "#c084fc",          // Violet clair
+            "Hugo leplusfort": "#fb923c"// Orange pêche
+        };
+
+        const playersList = Object.keys(playerColors);
+
+        // ==========================================
+        // 2. CALCULS STATISTIQUES
+        // ==========================================
+        function calculerStats() {
+            const stats = {};
+            playersList.forEach(p => {
+                stats[p] = {
+                    nom: p,
+                    couleur: playerColors[p],
+                    total: 0,
+                    moyenne: 0,
+                    victoires: 0,
+                    podiums: 0,
+                    max: 0,
+                    min: Infinity,
+                    maxQuiz: "",
+                    minQuiz: "",
+                    scores: [],
+                    rangs: [],
+                    ecartType: 0
+                };
+            });
+
+            quizData.forEach(quiz => {
+                // Classer les joueurs pour ce quiz
+                const ranking = Object.entries(quiz.scores)
+                    .sort((a, b) => b[1] - a[1]);
+
+                ranking.forEach(([nom, score], idx) => {
+                    const rang = idx + 1;
+                    const s = stats[nom];
+                    s.total += score;
+                    s.scores.push(score);
+                    s.rangs.push(rang);
+                    if (rang === 1) s.victoires++;
+                    if (rang <= 3) s.podiums++;
+                    if (score > s.max) {
+                        s.max = score;
+                        s.maxQuiz = quiz.titre;
+                    }
+                    if (score < s.min) {
+                        s.min = score;
+                        s.minQuiz = quiz.titre;
+                    }
+                });
+            });
+
+            // Finaliser moyenne et écart-type (régularité)
+            return Object.values(stats).map(s => {
+                s.moyenne = Math.round(s.total / quizData.length);
+                const variance = s.scores.reduce((acc, val) => acc + Math.pow(val - s.moyenne, 2), 0) / s.scores.length;
+                s.ecartType = Math.round(Math.sqrt(variance));
+                return s;
+            });
+        }
+
+        const playersStats = calculerStats();
+        let currentSortKey = 'total';
+        let currentSortDir = 'desc';
+        let selectedQuizId = 1;
+        let highlightedPlayer = null;
+        let chartInstance = null;
+
+        // ==========================================
+        // 3. CONFETTIS
+        // ==========================================
+        function lancerConfettis() {
+            if (typeof confetti !== 'function') return;
+            const duration = 2200;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4da6', '#fbbf24', '#c084fc', '#38bdf8']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4da6', '#fbbf24', '#c084fc', '#38bdf8']
+                });
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // ==========================================
+        // 4. RENDU DU PODIUM
+        // ==========================================
+        function renderPodium() {
+            const top3 = [...playersStats].sort((a, b) => b.total - a.total).slice(0, 3);
+            const [first, second, third] = top3;
+            const container = document.getElementById('podium-container');
+
+            container.innerHTML = `
+                <!-- 2ème place -->
+                <div class="podium-2 rounded-3xl p-5 w-full md:w-1/3 text-center order-2 md:order-1 transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-2">🥈</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">2ème place</div>
+                    <div class="font-fun text-2xl font-bold text-white mb-1">${second.nom}</div>
+                    <div class="text-3xl font-extrabold text-slate-100">${second.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-slate-300">pts</span></div>
+                    <div class="mt-3 pt-3 border-t border-white/10 text-xs text-slate-200/80 flex justify-around">
+                        <span>🏆 ${second.victoires} vict.</span>
+                        <span>🥇 ${second.podiums} pod.</span>
+                    </div>
+                </div>
+
+                <!-- 1ère place -->
+                <div class="podium-1 rounded-3xl p-6 sm:p-7 w-full md:w-1/3 text-center order-1 md:order-2 md:pb-12 transition transform hover:-translate-y-2 relative">
+                    <div class="text-5xl sm:text-6xl mb-2 animate-float">👑</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Grand Champion</div>
+                    <div class="font-fun text-3xl font-bold text-white mb-1">${first.nom}</div>
+                    <div class="text-4xl font-extrabold text-amber-300">${first.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-amber-100">pts</span></div>
+                    <div class="mt-4 pt-3 border-t border-amber-300/30 text-xs text-amber-100 flex justify-around">
+                        <span>🏆 ${first.victoires} vict.</span>
+                        <span>🥇 ${first.podiums} pod.</span>
+                    </div>
+                </div>
+
+                <!-- 3ème place -->
+                <div class="podium-3 rounded-3xl p-5 w-full md:w-1/3 text-center order-3 transition transform hover:-translate-y-1">
+                    <div class="text-4xl mb-2">🥉</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-1">3ème place</div>
+                    <div class="font-fun text-2xl font-bold text-white mb-1">${third.nom}</div>
+                    <div class="text-3xl font-extrabold text-amber-100">${third.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-amber-200/70">pts</span></div>
+                    <div class="mt-3 pt-3 border-t border-white/10 text-xs text-amber-100/80 flex justify-around">
+                        <span>🏆 ${third.victoires} vict.</span>
+                        <span>🥇 ${third.podiums} pod.</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 5. RENDU DES BADGES / AWARDS
+        // ==========================================
+        function renderAwards() {
+            const champ = [...playersStats].sort((a, b) => b.total - a.total)[0];
+            const bestScore = [...playersStats].sort((a, b) => b.max - a.max)[0];
+            const mostPodiums = [...playersStats].sort((a, b) => b.podiums - a.podiums || b.total - a.total)[0];
+            const mostConsistent = [...playersStats].sort((a, b) => a.ecartType - b.ecartType)[0];
+            const tieVictoires = playersStats.filter(p => p.victoires === Math.max(...playersStats.map(x => x.victoires)));
+            const biggestGap = [...playersStats].sort((a, b) => (b.max - b.min) - (a.max - a.min))[0];
+
+            const awards = [
+                {
+                    emoji: "👑",
+                    titre: "Reine des Quiz",
+                    gagnant: champ.nom,
+                    desc: `Leader incontestée avec ${champ.total.toLocaleString('fr-FR')} points cumulés !`,
+                    border: "border-amber-400/40",
+                    bg: "from-amber-500/20 to-pink-500/10"
+                },
+                {
+                    emoji: "🚀",
+                    titre: "Score Stratosphérique",
+                    gagnant: bestScore.nom,
+                    desc: `Record absolu de la soirée : ${bestScore.max} pts sur « ${bestScore.maxQuiz} » !`,
+                    border: "border-pink-400/40",
+                    bg: "from-pink-500/20 to-purple-500/10"
+                },
+                {
+                    emoji: "🔥",
+                    titre: "Serial Winners",
+                    gagnant: tieVictoires.map(p => p.nom).join(" & "),
+                    desc: `${tieVictoires[0].victoires} victoires chacun sur les 8 quiz joués !`,
+                    border: "border-purple-400/40",
+                    bg: "from-purple-500/20 to-indigo-500/10"
+                },
+                {
+                    emoji: "🎯",
+                    titre: "Métronome (La + régulière)",
+                    gagnant: mostConsistent.nom,
+                    desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts) : toujours au niveau !`,
+                    border: "border-sky-400/40",
+                    bg: "from-sky-500/20 to-cyan-500/10"
+                },
+                {
+                    emoji: "🥇",
+                    titre: "Abonnée au Podium",
+                    gagnant: mostPodiums.nom,
+                    desc: `${mostPodiums.podiums} podiums sur 8 quiz possibles !`,
+                    border: "border-emerald-400/40",
+                    bg: "from-emerald-500/20 to-teal-500/10"
+                },
+                {
+                    emoji: "🎢",
+                    titre: "Montagnes Russes",
+                    gagnant: biggestGap.nom,
+                    desc: `Un écart de ${(biggestGap.max - biggestGap.min)} pts entre son meilleur (${biggestGap.max}) et son moins bon quiz (${biggestGap.min}).`,
+                    border: "border-orange-400/40",
+                    bg: "from-orange-500/20 to-rose-500/10"
+                }
+            ];
+
+            const container = document.getElementById('awards-container');
+            container.innerHTML = awards.map(a => `
+                <div class="glass-card rounded-2xl p-5 border ${a.border} bg-gradient-to-br ${a.bg} flex items-start gap-4 transition hover:scale-[1.02]">
+                    <div class="text-4xl shrink-0">${a.emoji}</div>
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-purple-200/80">${a.titre}</div>
+                        <div class="font-fun text-xl font-bold text-white mt-0.5">${a.gagnant}</div>
+                        <div class="text-xs text-purple-100/75 mt-1 leading-relaxed">${a.desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 6. CLASSEMENT GÉNÉRAL TRIABLE
+        // ==========================================
+        const sortLabels = {
+            total: "Total de points",
+            moyenne: "Moyenne / quiz",
+            victoires: "Victoires (1er)",
+            podiums: "Podiums (Top 3)",
+            max: "Record sur un quiz"
+        };
+
+        function trierClassement(key) {
+            if (currentSortKey === key) {
+                currentSortDir = currentSortDir === 'desc' ? 'asc' : 'desc';
+            } else {
+                currentSortKey = key;
+                currentSortDir = 'desc';
+            }
+            renderGeneralRanking();
+        }
+
+        function renderGeneralRanking() {
+            const sorted = [...playersStats].sort((a, b) => {
+                const diff = a[currentSortKey] - b[currentSortKey];
+                return currentSortDir === 'desc' ? -diff : diff;
+            });
+
+            // Mettre à jour les flèches
+            ['total', 'moyenne', 'victoires', 'podiums', 'max'].forEach(k => {
+                const el = document.getElementById(`sort-${k}`);
+                if (el) el.textContent = k === currentSortKey ? (currentSortDir === 'desc' ? '↓' : '↑') : '';
+            });
+            document.getElementById('current-sort-label').textContent = `${sortLabels[currentSortKey]} (${currentSortDir === 'desc' ? 'décroissant' : 'croissant'})`;
+
+            const tbody = document.getElementById('general-ranking-body');
+            tbody.innerHTML = sorted.map((p, idx) => {
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `<span class="text-purple-300/60 font-semibold">${idx + 1}</span>`;
+                return `
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="py-4 px-4 text-lg">${medal}</td>
+                        <td class="py-4 px-4 font-bold flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${p.couleur}; box-shadow: 0 0 8px ${p.couleur};"></span>
+                            ${p.nom}
+                        </td>
+                        <td class="py-4 px-4 font-extrabold text-amber-300">${p.total.toLocaleString('fr-FR')}</td>
+                        <td class="py-4 px-4 text-purple-100">${p.moyenne.toLocaleString('fr-FR')} pts</td>
+                        <td class="py-4 px-4">
+                            <span class="px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-200 font-semibold text-xs">${p.victoires}</span>
+                        </td>
+                        <td class="py-4 px-4">
+                            <span class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200 font-semibold text-xs">${p.podiums}</span>
+                        </td>
+                        <td class="py-4 px-4">
+                            <div class="font-semibold text-emerald-300">${p.max} pts</div>
+                            <div class="text-[11px] text-purple-200/60">${p.maxQuiz}</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 7. SÉLECTEUR / DÉTAIL PAR QUIZ
+        // ==========================================
+        function selectQuiz(id) {
+            selectedQuizId = id;
+            renderQuizDetail();
+        }
+
+        function renderQuizDetail() {
+            // Onglets
+            const tabsEl = document.getElementById('quiz-tabs');
+            tabsEl.innerHTML = quizData.map(q => {
+                const isActive = q.id === selectedQuizId;
+                return `
+                    <button onclick="selectQuiz(${q.id})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer flex items-center gap-1.5 ${isActive ? 'tab-active' : 'bg-white/5 border-white/10 text-purple-100 hover:bg-white/10'}">
+                        <span>${q.emoji}</span>
+                        <span>${q.titre}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Détail du quiz actif
+            const quiz = quizData.find(q => q.id === selectedQuizId);
+            const sortedScores = Object.entries(quiz.scores).sort((a, b) => b[1] - a[1]);
+            const maxPts = sortedScores[0][1];
+
+            const contentEl = document.getElementById('quiz-detail-content');
+            contentEl.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+                    <h3 class="font-fun text-xl sm:text-2xl font-bold flex items-center gap-2">
+                        <span>${quiz.emoji}</span> ${quiz.titre}
+                    </h3>
+                    <span class="text-xs text-amber-300 font-semibold bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 w-fit">
+                        Vainqueur : ${sortedScores[0][0]} (${sortedScores[0][1]} pts)
+                    </span>
+                </div>
+                <div class="space-y-3 pt-2">
+                    ${sortedScores.map(([nom, pts], idx) => {
+                        const pct = Math.max(6, Math.round((pts / maxPts) * 100));
+                        const color = playerColors[nom];
+                        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+                        return `
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-sm">
+                                    <span class="font-semibold flex items-center gap-2">
+                                        <span class="w-6 text-center">${medal}</span>
+                                        <span>${nom}</span>
+                                    </span>
+                                    <span class="font-bold" style="color: ${color};">${pts} pts</span>
+                                </div>
+                                <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${color}; box-shadow: 0 0 10px ${color}80;"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 8. TABLEAU CROISÉ RÉCAPITULATIF
+        // ==========================================
+        function renderMatrix() {
+            const head = document.getElementById('matrix-head');
+            const body = document.getElementById('matrix-body');
+
+            head.innerHTML = `
+                <tr class="text-purple-200/80 border-b border-white/10 uppercase text-[11px]">
+                    <th class="py-3 px-3 text-left sticky left-0 bg-[#2a0c3d] z-10">Joueur</th>
+                    ${quizData.map(q => `<th class="py-3 px-2" title="${q.titre}">${q.emoji}<br><span class="hidden lg:inline font-normal">${q.titre.split(' ')[0]}</span></th>`).join('')}
+                    <th class="py-3 px-3 text-amber-300 font-bold">Total</th>
+                </tr>
+            `;
+
+            // Calculer min et max par quiz
+            const quizExtremes = quizData.map(q => {
+                const vals = Object.values(q.scores);
+                return { max: Math.max(...vals), min: Math.min(...vals) };
+            });
+
+            const sortedPlayers = [...playersStats].sort((a, b) => b.total - a.total);
+
+            body.innerHTML = sortedPlayers.map(p => `
+                <tr class="hover:bg-white/5 transition">
+                    <td class="py-3 px-3 text-left font-bold sticky left-0 bg-[#240935] z-10 whitespace-nowrap">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style="background-color: ${p.couleur};"></span>
+                        ${p.nom}
+                    </td>
+                    ${quizData.map((q, qIdx) => {
+                        const score = q.scores[p.nom];
+                        const isMax = score === quizExtremes[qIdx].max;
+                        const isMin = score === quizExtremes[qIdx].min;
+                        let cellClass = "text-purple-100";
+                        if (isMax) cellClass = "bg-emerald-500/25 text-emerald-200 font-bold rounded-lg";
+                        else if (isMin) cellClass = "bg-rose-500/20 text-rose-200 font-semibold rounded-lg";
+                        return `<td class="py-3 px-2 ${cellClass}">${score}</td>`;
+                    }).join('')}
+                    <td class="py-3 px-3 font-extrabold text-amber-300 whitespace-nowrap">${p.total.toLocaleString('fr-FR')}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ==========================================
+        // 9. GRAPHIQUE D'ÉVOLUTION (CHART.JS)
+        // ==========================================
+        function togglePlayerHighlight(nom) {
+            highlightedPlayer = highlightedPlayer === nom ? null : nom;
+            renderPlayerPills();
+            renderEvolutionChart();
+        }
+
+        function renderPlayerPills() {
+            const container = document.getElementById('player-filter-pills');
+            container.innerHTML = playersList.map(nom => {
+                const isSelected = highlightedPlayer === nom;
+                const isDimmed = highlightedPlayer !== null && !isSelected;
+                return `
+                    <button onclick="togglePlayerHighlight('${nom}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${isDimmed ? 'opacity-40' : 'opacity-100'}" style="border-color: ${playerColors[nom]}; background-color: ${isSelected ? playerColors[nom] + '40' : 'rgba(255,255,255,0.05)'};">
+                        <span class="w-2 h-2 rounded-full" style="background-color: ${playerColors[nom]};"></span>
+                        ${nom}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderEvolutionChart() {
+            const ctx = document.getElementById('evolutionChart').getContext('2d');
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const labels = quizData.map(q => `${q.emoji} ${q.titre}`);
+            const datasets = playersList.map(nom => {
+                const isFocused = highlightedPlayer === null || highlightedPlayer === nom;
+                const color = playerColors[nom];
+                return {
+                    label: nom,
+                    data: quizData.map(q => q.scores[nom]),
+                    borderColor: isFocused ? color : color + '25',
+                    backgroundColor: isFocused ? color + '20' : 'transparent',
+                    borderWidth: highlightedPlayer === nom ? 4 : (isFocused ? 2.5 : 1.5),
+                    pointRadius: highlightedPlayer === nom ? 6 : (isFocused ? 4 : 2),
+                    pointHoverRadius: 7,
+                    tension: 0.35,
+                    fill: false
+                };
+            });
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(18, 3, 31, 0.92)',
+                            titleColor: '#fbbf24',
+                            bodyColor: '#ffffff',
+                            borderColor: 'rgba(255,255,255,0.15)',
+                            borderWidth: 1,
+                            padding: 12,
+                            itemSort: (a, b) => b.raw - a.raw
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#e9d5ff', font: { size: 11 } },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#e9d5ff' },
+                            grid: { color: 'rgba(255, 255, 255, 0.08)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ==========================================
+        // 10. INITIALISATION
+        // ==========================================
+        window.onload = function() {
+            renderPodium();
+            renderAwards();
+            renderGeneralRanking();
+            renderQuizDetail();
+            renderMatrix();
+            renderPlayerPills();
+            renderEvolutionChart();
+
+            // Petit feu d'artifice de bienvenue
+            setTimeout(lancerConfettis, 500);
+        };
+    </script>
+</body>
+</html>
