@@ -320,6 +320,28 @@
             "Hugo leplusfort": "#fb923c"
         };
 
+        const playerAvatars = {
+            "Émilie": "./avatars/emilie.jpg",
+            "Lionel": "./avatars/lionel.jpg",
+            "Coco": "./avatars/coco.jpg",
+            "tomtom": "./avatars/tomtom.jpg",
+            "Jojo": "./avatars/jojo.jpg",
+            "Hugo leplusfort": "./avatars/hugo.jpg"
+        };
+
+        function renderAvatar(nom, sizeClass = "w-8 h-8") {
+            const src = playerAvatars[nom] || "";
+            const color = playerColors[nom] || "#ec4899";
+            const initial = nom.trim().charAt(0).toUpperCase();
+            return `
+                <span class="relative inline-flex items-center justify-center ${sizeClass} rounded-full overflow-hidden shrink-0 border-2 shadow-md" style="border-color: ${color}; background-color: ${color}33;">
+                    <img src="${src}" alt="Avatar ${nom}" class="w-full h-full object-cover"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center text-xs font-extrabold text-white">${initial}</span>
+                </span>
+            `;
+        }
+
         const playersList = Object.keys(playerColors);
 
         // ==========================================
@@ -423,7 +445,8 @@
             container.innerHTML = `
                 <!-- 2ème place -->
                 <div class="podium-2 rounded-3xl p-5 w-full md:w-1/3 text-center order-2 md:order-1 transition transform hover:-translate-y-1">
-                    <div class="text-4xl mb-2">🥈</div>
+                    <div class="text-3xl mb-2">🥈</div>
+                    <div class="flex justify-center mb-2">${renderAvatar(second.nom, "w-16 h-16")}</div>
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">2ème place</div>
                     <div class="font-fun text-2xl font-bold text-white mb-1">${second.nom}</div>
                     <div class="text-3xl font-extrabold text-slate-100">${second.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-slate-300">pts</span></div>
@@ -435,7 +458,8 @@
 
                 <!-- 1ère place -->
                 <div class="podium-1 rounded-3xl p-6 sm:p-7 w-full md:w-1/3 text-center order-1 md:order-2 md:pb-12 transition transform hover:-translate-y-2 relative">
-                    <div class="text-5xl sm:text-6xl mb-2 animate-float">👑</div>
+                    <div class="text-4xl sm:text-5xl mb-2 animate-float">👑</div>
+                    <div class="flex justify-center mb-3">${renderAvatar(first.nom, "w-20 h-20")}</div>
                     <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Grand Champion</div>
                     <div class="font-fun text-3xl font-bold text-white mb-1">${first.nom}</div>
                     <div class="text-4xl font-extrabold text-amber-300">${first.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-amber-100">pts</span></div>
@@ -447,7 +471,8 @@
 
                 <!-- 3ème place -->
                 <div class="podium-3 rounded-3xl p-5 w-full md:w-1/3 text-center order-3 transition transform hover:-translate-y-1">
-                    <div class="text-4xl mb-2">🥉</div>
+                    <div class="text-3xl mb-2">🥉</div>
+                    <div class="flex justify-center mb-2">${renderAvatar(third.nom, "w-16 h-16")}</div>
                     <div class="text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-1">3ème place</div>
                     <div class="font-fun text-2xl font-bold text-white mb-1">${third.nom}</div>
                     <div class="text-3xl font-extrabold text-amber-100">${third.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-amber-200/70">pts</span></div>
@@ -573,9 +598,11 @@
                 return `
                     <tr class="hover:bg-white/5 transition">
                         <td class="py-4 px-4 text-lg">${medal}</td>
-                        <td class="py-4 px-4 font-bold flex items-center gap-2.5">
-                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${p.couleur}; box-shadow: 0 0 8px ${p.couleur};"></span>
-                            ${p.nom}
+                        <td class="py-4 px-4 font-bold">
+                            <div class="flex items-center gap-3">
+                                ${renderAvatar(p.nom, "w-9 h-9")}
+                                <span>${p.nom}</span>
+                            </div>
                         </td>
                         <td class="py-4 px-4 font-extrabold text-amber-300">${p.total.toLocaleString('fr-FR')}</td>
                         <td class="py-4 px-4 text-purple-100">${p.moyenne.toLocaleString('fr-FR')} pts</td>
@@ -635,9 +662,10 @@
                         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
                         return `
                             <div class="space-y-1">
-                                <div class="flex justify-between text-sm">
+                                <div class="flex justify-between text-sm items-center">
                                     <span class="font-semibold flex items-center gap-2">
                                         <span class="w-6 text-center">${medal}</span>
+                                        ${renderAvatar(nom, "w-7 h-7")}
                                         <span>${nom}</span>
                                     </span>
                                     <span class="font-bold" style="color: ${color};">${pts} pts</span>
@@ -677,8 +705,10 @@
             body.innerHTML = sortedPlayers.map(p => `
                 <tr class="hover:bg-white/5 transition">
                     <td class="py-3 px-3 text-left font-bold sticky left-0 bg-[#240935] z-10 whitespace-nowrap">
-                        <span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style="background-color: ${p.couleur};"></span>
-                        ${p.nom}
+                        <div class="flex items-center gap-2">
+                            ${renderAvatar(p.nom, "w-6 h-6")}
+                            <span>${p.nom}</span>
+                        </div>
                     </td>
                     ${quizData.map((q, qIdx) => {
                         const score = q.scores[p.nom];
