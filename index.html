@@ -18,7 +18,14 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top left, #4a0e4e 0%, #240736 45%, #12031f 100%);
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(26, 8, 48, 0.35) 0%,
+                    rgba(22, 7, 40, 0.52) 45%,
+                    rgba(16, 4, 30, 0.68) 100%
+                ),
+                url("./WhatsApp%20Image%202026-12-25%20at%2019.10.15.jpeg") center 28% / cover no-repeat fixed;
             min-height: 100vh;
             color: #ffffff;
         }
@@ -26,10 +33,15 @@
             font-family: 'Fredoka', sans-serif;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(24, 9, 44, 0.42);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        #quiz-detail-content,
+        .overflow-x-auto {
+            background-color: rgba(18, 6, 34, 0.48);
+            border-radius: 16px;
         }
         .podium-1 {
             background: linear-gradient(180deg, rgba(251, 191, 36, 0.35) 0%, rgba(217, 119, 6, 0.15) 100%);
@@ -78,65 +90,16 @@
         .animate-float {
             animation: float 3s ease-in-out infinite;
         }
-        /* Fond photo de famille avec voile violet/sombre pour garder les scores lisibles */
-/* Bandeau photo de famille dédié en haut, non flouté */
-.family-banner {
-  position: relative;
-  width: 100%;
-  height: clamp(170px, 26vw, 290px);
-  margin-bottom: 1.25rem;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-}
-
-.family-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%; /* Cadrage sur les visages */
-  display: block;
-}
-
-.family-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(18, 12, 31, 0.05) 0%,
-    rgba(18, 12, 31, 0.28) 65%,
-    rgba(18, 12, 31, 0.78) 100%
-  );
-  pointer-events: none;
-}
-
-@media (max-width: 640px) {
-  .family-banner {
-    height: 185px;
-    border-radius: 16px;
-  }
-  .family-banner img {
-    object-position: 50% 18%;
-  }
-}
-
-
     </style>
 </head>
 <body class="p-4 sm:p-6 md:p-8 antialiased selection:bg-pink-500 selection:text-white">
 
     <div class="max-w-7xl mx-auto space-y-8">
-       <div class="family-banner" aria-label="Photo de famille">
-  <img src="./WhatsApp%20Image%202026-12-25%20at%2019.10.15.jpeg" alt="Photo de famille de Noël" />
-</div>
- 
         <!-- En-tête festif -->
         <header class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
-            
+
             <div class="text-center md:text-left relative z-10">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-3">
                     🎤 Historique KaraFun • Hier (25 Déc. 2026)
@@ -349,12 +312,12 @@
         ];
 
         const playerColors = {
-            "Émilie": "#ff4da6",        // Rose KaraFun
-            "Lionel": "#fbbf24",        // Jaune doré
-            "Coco": "#34d399",          // Vert émeraude
-            "tomtom": "#38bdf8",        // Bleu ciel
-            "Jojo": "#c084fc",          // Violet clair
-            "Hugo leplusfort": "#fb923c"// Orange pêche
+            "Émilie": "#ff4da6",
+            "Lionel": "#fbbf24",
+            "Coco": "#34d399",
+            "tomtom": "#38bdf8",
+            "Jojo": "#c084fc",
+            "Hugo leplusfort": "#fb923c"
         };
 
         const playersList = Object.keys(playerColors);
@@ -383,7 +346,6 @@
             });
 
             quizData.forEach(quiz => {
-                // Classer les joueurs pour ce quiz
                 const ranking = Object.entries(quiz.scores)
                     .sort((a, b) => b[1] - a[1]);
 
@@ -406,7 +368,6 @@
                 });
             });
 
-            // Finaliser moyenne et écart-type (régularité)
             return Object.values(stats).map(s => {
                 s.moyenne = Math.round(s.total / quizData.length);
                 const variance = s.scores.reduce((acc, val) => acc + Math.pow(val - s.moyenne, 2), 0) / s.scores.length;
@@ -512,9 +473,9 @@
             const awards = [
                 {
                     emoji: "👑",
-                    titre: "Reine des Quiz",
+                    titre: "Leader des Quiz",
                     gagnant: champ.nom,
-                    desc: `Leader incontestée avec ${champ.total.toLocaleString('fr-FR')} points cumulés !`,
+                    desc: `En tête avec ${champ.total.toLocaleString('fr-FR')} points cumulés !`,
                     border: "border-amber-400/40",
                     bg: "from-amber-500/20 to-pink-500/10"
                 },
@@ -536,7 +497,7 @@
                 },
                 {
                     emoji: "🎯",
-                    titre: "Métronome (La + régulière)",
+                    titre: "Métronome (Régularité)",
                     gagnant: mostConsistent.nom,
                     desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts) : toujours au niveau !`,
                     border: "border-sky-400/40",
@@ -544,7 +505,7 @@
                 },
                 {
                     emoji: "🥇",
-                    titre: "Abonnée au Podium",
+                    titre: "Abonné(e) au Podium",
                     gagnant: mostPodiums.nom,
                     desc: `${mostPodiums.podiums} podiums sur 8 quiz possibles !`,
                     border: "border-emerald-400/40",
@@ -600,7 +561,6 @@
                 return currentSortDir === 'desc' ? -diff : diff;
             });
 
-            // Mettre à jour les flèches
             ['total', 'moyenne', 'victoires', 'podiums', 'max'].forEach(k => {
                 const el = document.getElementById(`sort-${k}`);
                 if (el) el.textContent = k === currentSortKey ? (currentSortDir === 'desc' ? '↓' : '↑') : '';
@@ -643,7 +603,6 @@
         }
 
         function renderQuizDetail() {
-            // Onglets
             const tabsEl = document.getElementById('quiz-tabs');
             tabsEl.innerHTML = quizData.map(q => {
                 const isActive = q.id === selectedQuizId;
@@ -655,7 +614,6 @@
                 `;
             }).join('');
 
-            // Détail du quiz actif
             const quiz = quizData.find(q => q.id === selectedQuizId);
             const sortedScores = Object.entries(quiz.scores).sort((a, b) => b[1] - a[1]);
             const maxPts = sortedScores[0][1];
@@ -709,7 +667,6 @@
                 </tr>
             `;
 
-            // Calculer min et max par quiz
             const quizExtremes = quizData.map(q => {
                 const vals = Object.values(q.scores);
                 return { max: Math.max(...vals), min: Math.min(...vals) };
@@ -834,7 +791,6 @@
             renderPlayerPills();
             renderEvolutionChart();
 
-            // Petit feu d'artifice de bienvenue
             setTimeout(lancerConfettis, 500);
         };
     </script>
