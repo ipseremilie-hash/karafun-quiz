@@ -78,6 +78,23 @@
         .animate-float {
             animation: float 3s ease-in-out infinite;
         }
+        /* Fond photo de famille avec voile violet/sombre pour garder les scores lisibles */
+body {
+  background:
+    linear-gradient(rgba(22, 10, 44, 0.72), rgba(22, 10, 44, 0.80)),
+    url("./WhatsApp%20Image%202026-12-25%20at%2019.10.15.jpeg") center center / cover no-repeat fixed !important;
+}
+
+.card,
+.panel,
+.table-container,
+.chart-box,
+.leaderboard-card {
+  background-color: rgba(20, 12, 38, 0.74) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
     </style>
 </head>
 <body class="p-4 sm:p-6 md:p-8 antialiased selection:bg-pink-500 selection:text-white">
