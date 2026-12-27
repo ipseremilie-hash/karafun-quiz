@@ -101,19 +101,20 @@
 
             <div class="text-center md:text-left relative z-10">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-3">
-                    🎤 Historique KaraFun • 25 & 26 Déc. 2026
+                    🎤 Historique KaraFun • 25, 26 & 27 Déc. 2026
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-2">
                     La Grande Soirée <span class="gradient-text">Quiz KaraFun</span>
                 </h1>
                 <p class="text-purple-200/80 text-sm sm:text-base max-w-xl">
-                    16 quiz endiablés sur 2 soirées, 6 joueurs au taquet et des scores mémorables. Filtrez par session ou comparez tout l'historique !
+                    27 quiz endiablés sur 3 soirées, 6 joueurs au taquet et des scores mémorables. Filtrez par session ou comparez tout l'historique !
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
-                <div id="session-filter" class="inline-flex rounded-2xl bg-black/30 p-1 border border-white/15">
-                    <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">Toutes (16)</button>
+                <div id="session-filter" class="inline-flex flex-wrap rounded-2xl bg-black/30 p-1 border border-white/15">
+                    <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">Toutes (27)</button>
+                    <button onclick="setSessionFilter('2026-12-27')" data-session="2026-12-27" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">27 Déc. (11)</button>
                     <button onclick="setSessionFilter('2026-12-26')" data-session="2026-12-26" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">26 Déc. (8)</button>
                     <button onclick="setSessionFilter('2026-12-25')" data-session="2026-12-25" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">25 Déc. (8)</button>
                 </div>
@@ -129,7 +130,7 @@
                 <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 flex items-center justify-center gap-2">
                     <span>🏆</span> Le Grand Podium Général
                 </h2>
-                <p id="podium-subtitle" class="text-purple-200/70 text-sm mt-1">Basé sur le cumul total des points sur les 16 quiz</p>
+                <p id="podium-subtitle" class="text-purple-200/70 text-sm mt-1">Basé sur le cumul total des points sur les 27 quiz</p>
             </div>
 
             <div id="podium-container" class="flex flex-col md:flex-row items-end justify-center gap-4 sm:gap-6 max-w-4xl mx-auto pt-4"></div>
@@ -237,13 +238,13 @@
 
         <!-- Pied de page -->
         <footer id="footer-summary" class="text-center text-purple-200/50 text-xs pb-6">
-            Généré avec bonne humeur à partir de votre historique KaraFun • 16 quiz • 6 joueurs
+            Généré avec bonne humeur à partir de votre historique KaraFun • 27 quiz • 6 joueurs
         </footer>
     </div>
 
     <script>
         // ==========================================
-        // 1. DONNÉES DES QUIZ KARAFUN (25 & 26 DÉC.)
+        // 1. DONNÉES DES QUIZ KARAFUN (25, 26 & 27 DÉC.)
         // ==========================================
         const quizData = [
             // 25 Décembre 2026
@@ -264,7 +265,20 @@
             { id: 13, date: "2026-12-26", titre: "Les Michel", emoji: "🎹", scores: { "Émilie": 2346, "Lionel": 2275, "Coco": 1880, "Jojo": 1488, "tomtom": 1480, "Hugo leplusfort": 1033 } },
             { id: 14, date: "2026-12-26", titre: "C'est l'été !", emoji: "☀️", scores: { "tomtom": 2408, "Émilie": 1893, "Lionel": 1826, "Jojo": 1700, "Coco": 1566, "Hugo leplusfort": 1135 } },
             { id: 15, date: "2026-12-26", titre: "Claude François", emoji: "🕺", scores: { "tomtom": 3280, "Lionel": 2313, "Émilie": 1890, "Hugo leplusfort": 1625, "Jojo": 1520, "Coco": 1448 } },
-            { id: 16, date: "2026-12-26", titre: "Faisons la fête !", emoji: "🥳", scores: { "tomtom": 3052, "Lionel": 2510, "Coco": 2446, "Émilie": 1929, "Hugo leplusfort": 1727, "Jojo": 1340 } }
+            { id: 16, date: "2026-12-26", titre: "Faisons la fête !", emoji: "🥳", scores: { "tomtom": 3052, "Lionel": 2510, "Coco": 2446, "Émilie": 1929, "Hugo leplusfort": 1727, "Jojo": 1340 } },
+
+            // 27 Décembre 2026
+            { id: 17, date: "2026-12-27", titre: "Salut les yéyés", emoji: "✌️", scores: { "Lionel": 2000, "Émilie": 1718, "Jojo": 1588, "Coco": 1475, "Hugo leplusfort": 1050, "tomtom": 846 } },
+            { id: 18, date: "2026-12-27", titre: "Comédies musicales", emoji: "🎭", scores: { "Hugo leplusfort": 1950, "Émilie": 1675, "Lionel": 1100, "Coco": 850, "Jojo": 600, "tomtom": 600 } },
+            { id: 19, date: "2026-12-27", titre: "Bruno Mars", emoji: "🎩", scores: { "Lionel": 2138, "Émilie": 1625, "Coco": 1325, "Hugo leplusfort": 1050, "tomtom": 1013, "Jojo": 325 } },
+            { id: 20, date: "2026-12-27", titre: "Mariah Carey", emoji: "❄️", scores: { "tomtom": 1692, "Coco": 1533, "Lionel": 1180, "Hugo leplusfort": 1040, "Émilie": 570, "Jojo": 310 } },
+            { id: 21, date: "2026-12-27", titre: "Elton John", emoji: "🕶️", scores: { "Émilie": 2863, "Lionel": 1873, "Hugo leplusfort": 1420, "Coco": 1265, "tomtom": 1255, "Jojo": 200 } },
+            { id: 22, date: "2026-12-27", titre: "Michael Jackson", emoji: "🧤", scores: { "Émilie": 3033, "tomtom": 2425, "Lionel": 2042, "Coco": 1700, "Jojo": 550, "Hugo leplusfort": 400 } },
+            { id: 23, date: "2026-12-27", titre: "Tubes des années 90", emoji: "📼", scores: { "Lionel": 1670, "Émilie": 1543, "tomtom": 1477, "Coco": 1227, "Hugo leplusfort": 1048, "Jojo": 913 } },
+            { id: 24, date: "2026-12-27", titre: "New York", emoji: "🗽", scores: { "Émilie": 1702, "tomtom": 1373, "Lionel": 1330, "Coco": 1213, "Hugo leplusfort": 1058, "Jojo": 900 } },
+            { id: 25, date: "2026-12-27", titre: "American Pop: The Essentials", emoji: "🇺🇸", scores: { "Émilie": 1800, "tomtom": 1800, "Jojo": 1325, "Coco": 1075, "Lionel": 800, "Hugo leplusfort": 725 } },
+            { id: 26, date: "2026-12-27", titre: "Saint-Valentin", emoji: "💘", scores: { "Lionel": 2533, "Émilie": 2423, "Coco": 1628, "Jojo": 1593, "tomtom": 1476, "Hugo leplusfort": 1350 } },
+            { id: 27, date: "2026-12-27", titre: "Céline Dion", emoji: "💎", scores: { "Lionel": 2533, "Émilie": 2423, "Coco": 1628, "Jojo": 1593, "tomtom": 1476, "Hugo leplusfort": 1350 } }
         ];
 
         const playerColors = {
@@ -290,7 +304,7 @@
         let selectedSession = 'all';
         let currentSortKey = 'total';
         let currentSortDir = 'desc';
-        let selectedQuizId = 9; // Premier quiz du 26 déc. par défaut
+        let selectedQuizId = 17; // Premier quiz du 27 déc. par défaut
         let highlightedPlayer = null;
         let chartInstance = null;
 
@@ -385,12 +399,13 @@
         }
 
         function renderPodium(quizzes, playersStats) {
-            const label = selectedSession === 'all'
-                ? `Basé sur le cumul total des points sur les ${quizzes.length} quiz`
-                : selectedSession === '2026-12-26'
-                    ? 'Session du samedi 26 décembre 2026 (8 quiz)'
-                    : 'Session du vendredi 25 décembre 2026 (8 quiz)';
-            document.getElementById('podium-subtitle').textContent = label;
+            const labels = {
+                'all': `Basé sur le cumul total des points sur les ${quizzes.length} quiz`,
+                '2026-12-27': 'Session du dimanche 27 décembre 2026 (11 quiz)',
+                '2026-12-26': 'Session du samedi 26 décembre 2026 (8 quiz)',
+                '2026-12-25': 'Session du vendredi 25 décembre 2026 (8 quiz)'
+            };
+            document.getElementById('podium-subtitle').textContent = labels[selectedSession];
 
             const [first, second, third] = [...playersStats].sort((a, b) => b.total - a.total).slice(0, 3);
             document.getElementById('podium-container').innerHTML = `
@@ -507,15 +522,20 @@
             renderQuizDetail(getFilteredQuizzes());
         }
 
+        function formatDateTag(dateStr) {
+            if (dateStr === '2026-12-27') return '27/12';
+            if (dateStr === '2026-12-26') return '26/12';
+            return '25/12';
+        }
+
         function renderQuizDetail(quizzes) {
             document.getElementById('quiz-tabs').innerHTML = quizzes.map(q => {
                 const isActive = q.id === selectedQuizId;
-                const tag = q.date === '2026-12-26' ? '26/12' : '25/12';
                 return `
                     <button onclick="selectQuiz(${q.id})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer flex items-center gap-1.5 ${isActive ? 'tab-active' : 'bg-white/5 border-white/10 text-purple-100 hover:bg-white/10'}">
                         <span>${q.emoji}</span>
                         <span>${q.titre}</span>
-                        <span class="opacity-70 text-[11px]">(${tag})</span>
+                        <span class="opacity-70 text-[11px]">(${formatDateTag(q.date)})</span>
                     </button>
                 `;
             }).join('');
@@ -528,7 +548,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
                     <h3 class="font-fun text-xl sm:text-2xl font-bold flex items-center gap-2">
                         <span>${quiz.emoji}</span> ${quiz.titre}
-                        <span class="text-xs font-sans font-normal text-purple-200/70">(${quiz.date === '2026-12-26' ? '26 Déc.' : '25 Déc.'})</span>
+                        <span class="text-xs font-sans font-normal text-purple-200/70">(${formatDateTag(quiz.date)})</span>
                     </h3>
                     <span class="text-xs text-amber-300 font-semibold bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 w-fit">
                         Vainqueur : ${sortedScores[0][0]} (${sortedScores[0][1]} pts)
