@@ -144,6 +144,30 @@
             <div id="awards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
+        <!-- Focus Spécial Lionel -->
+        <section id="lionel-diva-focus" class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-300/40 bg-gradient-to-r from-amber-500/15 via-pink-500/15 to-purple-500/15 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center gap-6 relative z-10">
+                <div class="shrink-0 text-center">
+                    <div id="lionel-diva-avatar" class="inline-flex items-center justify-center rounded-full p-1 bg-gradient-to-tr from-amber-300 to-pink-500 shadow-lg"></div>
+                    <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold uppercase tracking-wider">
+                        Diva malgré lui
+                    </div>
+                </div>
+
+                <div class="flex-1 text-center md:text-left space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <span>💅</span> Focus Spécial : <span class="gradient-text">Lionel, Roi des Divas</span>
+                    </h2>
+                    <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
+                        Officiellement, il n'est pas fan des divas. Officieusement, il a mis tout le monde d'accord sur
+                        <strong class="text-amber-300">Mariah Carey</strong> et <strong class="text-amber-300">Céline Dion</strong>.
+                        Comme quoi, les plus grandes histoires d'amour commencent dans le déni.
+                    </p>
+                    <div id="lionel-diva-stats" class="flex flex-wrap justify-center md:justify-start gap-2 pt-2 text-xs font-semibold"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Classement Général Triable -->
         <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -305,7 +329,7 @@
         let selectedSession = 'all';
         let currentSortKey = 'total';
         let currentSortDir = 'desc';
-        let selectedQuizId = 18; // Premier quiz du 27 déc. par défaut
+        let selectedQuizId = 18;
         let highlightedPlayer = null;
         let chartInstance = null;
 
@@ -476,6 +500,34 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        function renderLionelDivaFocus() {
+            document.getElementById('lionel-diva-avatar').innerHTML = renderAvatar("Lionel", "w-20 h-20");
+
+            const targetIds = [21, 28];
+            const matches = quizData.filter(q => targetIds.includes(q.id));
+            if (matches.length < 2) return;
+
+            const badges = matches.map(q => {
+                const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
+                const lionelScore = q.scores["Lionel"] ?? 0;
+                const runnerUp = sorted[0][0] === "Lionel" ? sorted[1] : sorted[0];
+                const diff = lionelScore - runnerUp[1];
+                return `
+                    <span class="px-3 py-1.5 rounded-xl bg-black/30 border border-white/15 text-amber-200">
+                        ${q.emoji} ${q.titre} : <strong>${lionelScore.toLocaleString('fr-FR')} pts</strong>
+                        <span class="text-emerald-300"> (+${diff} pts sur ${runnerUp[0]})</span>
+                    </span>
+                `;
+            });
+
+            document.getElementById('lionel-diva-stats').innerHTML = `
+                ${badges.join('')}
+                <span class="px-3 py-1.5 rounded-xl bg-pink-500/25 border border-pink-400/40 text-pink-100">
+                    🎤 2/2 victoires en mode « j'écoute d'une oreille »
+                </span>
+            `;
         }
 
         const sortLabels = { total: "Total de points", moyenne: "Moyenne / quiz", victoires: "Victoires (1er)", podiums: "Podiums (Top 3)", max: "Record sur un quiz" };
@@ -690,6 +742,7 @@
             renderSessionButtons();
             renderPodium(quizzes, stats);
             renderAwards(quizzes, stats);
+            renderLionelDivaFocus();
             renderGeneralRanking(stats);
             renderQuizDetail(quizzes);
             renderMatrix(quizzes, stats);
