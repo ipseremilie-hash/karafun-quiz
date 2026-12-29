@@ -77,7 +77,7 @@
             display: flex;
             width: max-content;
             gap: 1.25rem;
-            animation: breakingScroll 58s linear infinite;
+            animation: breakingScroll 76s linear infinite;
             will-change: transform;
         }
         .ticker-viewport:hover .ticker-track,
@@ -130,7 +130,7 @@
 
             <div class="text-center md:text-left relative z-10">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-3">
-                    🎤 Historique KaraFun • 25, 26, 27 & 28 Déc. 2026
+                    🎤 Historique KaraFun • 25, 26, 27 &amp; 28 Déc. 2026
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-2">
                     La Grande Soirée <span class="gradient-text">Quiz KaraFun</span>
@@ -454,6 +454,8 @@
         }
 
         function renderFocusCarousel() {
+            const globalStats = calculerStats(quizData).sort((a, b) => b.total - a.total);
+
             const divaIds = [21, 28];
             const divaMatches = quizData.filter(q => divaIds.includes(q.id));
             const divaBadges = divaMatches.map(q => {
@@ -471,9 +473,17 @@
                 const diff = hugoScore - sorted[1][1];
                 return `<span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-orange-200 whitespace-nowrap">${q.emoji} ${q.titre} : <strong>${hugoScore.toLocaleString('fr-FR')} pts</strong> <span class="text-emerald-300">(+${diff} pts sur ${sorted[1][0]})</span></span>`;
             }).join('');
-
-            const hugoStats = calculerStats(quizData).find(s => s.nom === "Hugo leplusfort");
+            const hugoStats = globalStats.find(s => s.nom === "Hugo leplusfort");
             const hugoPodiums = hugoStats ? hugoStats.podiums : 0;
+
+            const cocoIdx = globalStats.findIndex(s => s.nom === "Coco");
+            const cocoStats = globalStats[cocoIdx];
+            const aheadStats = cocoIdx > 0 ? globalStats[cocoIdx - 1] : null;
+            const gapToAhead = aheadStats && cocoStats ? aheadStats.total - cocoStats.total : 0;
+            const fourthCount = quizData.filter(q => {
+                const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
+                return sorted[3] && sorted[3][0] === "Coco";
+            }).length;
 
             const cardLionel = `
                 <article class="w-[90vw] sm:w-[620px] md:w-[700px] shrink-0 rounded-2xl p-4 sm:p-5 border border-amber-300/40 bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-purple-500/20 flex items-center gap-4">
@@ -529,7 +539,38 @@
                 </article>
             `;
 
-            const setHTML = cardLionel + cardHugo;
+            const cardCorinne = `
+                <article class="w-[90vw] sm:w-[620px] md:w-[700px] shrink-0 rounded-2xl p-4 sm:p-5 border border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-500/20 flex items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("Coco", "w-16 h-16")}
+                        <div class="mt-1.5 px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                            Éternelle 4ème
+                        </div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                        <div class="font-fun text-lg sm:text-xl font-bold flex items-center gap-2">
+                            <span>🧱</span> Focus Spécial : <span class="gradient-text">Corinne (Coco), Reine du Pied du Podium</span>
+                        </div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-snug">
+                            Toujours là, jamais loin du bronze, mais impossible de doubler <strong class="text-emerald-300">${aheadStats ? aheadStats.nom : "le podium"}</strong> au général.
+                            Le fauteuil chocolat a officiellement trouvé sa propriétaire.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-emerald-200 whitespace-nowrap">
+                                📊 Rang #${cocoIdx + 1} • ${cocoStats ? cocoStats.total.toLocaleString('fr-FR') : 0} pts
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-cyan-200 whitespace-nowrap">
+                                🔭 ${gapToAhead.toLocaleString('fr-FR')} pts derrière ${aheadStats ? aheadStats.nom : "le Top 3"}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-100 whitespace-nowrap">
+                                🍫 ${fourthCount}x 4ème sur ${quizData.length} quiz
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            const setHTML = cardLionel + cardHugo + cardCorinne;
             document.getElementById('focus-carousel-track').innerHTML = setHTML + setHTML;
         }
 
