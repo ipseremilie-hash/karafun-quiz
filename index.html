@@ -10,8 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Chart.js pour le graphique d'évolution -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Canvas Confetti pour la fête -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -224,23 +222,6 @@
             <div id="quiz-detail-content" class="bg-black/20 rounded-2xl p-5 sm:p-6 border border-white/10 space-y-4"></div>
         </section>
 
-        <!-- Graphique d'évolution -->
-        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-bold flex items-center gap-2">
-                        <span>📈</span> Évolution des Scores
-                    </h2>
-                    <p class="text-purple-200/70 text-sm">Cliquez sur un joueur ci-dessous pour le mettre en avant sur le graphique</p>
-                </div>
-                <div id="player-filter-pills" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <div class="relative w-full h-80 sm:h-96 bg-black/20 rounded-2xl p-3 sm:p-4 border border-white/10">
-                <canvas id="evolutionChart"></canvas>
-            </div>
-        </section>
-
         <!-- Tableau croisé récapitulatif -->
         <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
             <div>
@@ -343,8 +324,6 @@
         let currentSortKey = 'total';
         let currentSortDir = 'desc';
         let selectedQuizId = 29;
-        let highlightedPlayer = null;
-        let chartInstance = null;
 
         function getFilteredQuizzes() {
             if (selectedSession === 'all') return quizData;
@@ -684,73 +663,6 @@
             `).join('');
         }
 
-        function togglePlayerHighlight(nom) {
-            highlightedPlayer = highlightedPlayer === nom ? null : nom;
-            renderPlayerPills();
-            renderEvolutionChart(getFilteredQuizzes());
-        }
-
-        function renderPlayerPills() {
-            document.getElementById('player-filter-pills').innerHTML = playersList.map(nom => {
-                const isSelected = highlightedPlayer === nom;
-                const isDimmed = highlightedPlayer !== null && !isSelected;
-                return `
-                    <button onclick="togglePlayerHighlight('${nom}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${isDimmed ? 'opacity-40' : 'opacity-100'}" style="border-color: ${playerColors[nom]}; background-color: ${isSelected ? playerColors[nom] + '40' : 'rgba(255,255,255,0.05)'};">
-                        <span class="w-2 h-2 rounded-full" style="background-color: ${playerColors[nom]};"></span>
-                        ${nom}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderEvolutionChart(quizzes) {
-            const ctx = document.getElementById('evolutionChart').getContext('2d');
-            if (chartInstance) chartInstance.destroy();
-
-            const labels = quizzes.map(q => `${q.emoji} ${q.titre}`);
-            const datasets = playersList.map(nom => {
-                const isFocused = highlightedPlayer === null || highlightedPlayer === nom;
-                const color = playerColors[nom];
-                return {
-                    label: nom,
-                    data: quizzes.map(q => q.scores[nom]),
-                    borderColor: isFocused ? color : color + '25',
-                    backgroundColor: isFocused ? color + '20' : 'transparent',
-                    borderWidth: highlightedPlayer === nom ? 4 : (isFocused ? 2.5 : 1.5),
-                    pointRadius: highlightedPlayer === nom ? 6 : (isFocused ? 4 : 2),
-                    pointHoverRadius: 7,
-                    tension: 0.35,
-                    fill: false
-                };
-            });
-
-            chartInstance = new Chart(ctx, {
-                type: 'line',
-                data: { labels, datasets },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: 'rgba(18, 3, 31, 0.92)',
-                            titleColor: '#fbbf24',
-                            bodyColor: '#ffffff',
-                            borderColor: 'rgba(255,255,255,0.15)',
-                            borderWidth: 1,
-                            padding: 12,
-                            itemSort: (a, b) => b.raw - a.raw
-                        }
-                    },
-                    scales: {
-                        x: { ticks: { color: '#e9d5ff', font: { size: 11 } }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
-                        y: { beginAtZero: true, ticks: { color: '#e9d5ff' }, grid: { color: 'rgba(255, 255, 255, 0.08)' } }
-                    }
-                }
-            });
-        }
-
         function renderAll() {
             const quizzes = getFilteredQuizzes();
             const stats = calculerStats(quizzes);
@@ -761,8 +673,6 @@
             renderGeneralRanking(stats);
             renderQuizDetail(quizzes);
             renderMatrix(quizzes, stats);
-            renderPlayerPills();
-            renderEvolutionChart(quizzes);
             document.getElementById('footer-summary').textContent =
                 `Généré avec bonne humeur à partir de votre historique KaraFun • ${quizzes.length} quiz affichés • 6 joueurs`;
         }
