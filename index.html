@@ -226,40 +226,36 @@
             <div id="carousel-dots" class="flex items-center justify-center gap-2.5 pt-1" role="tablist" aria-label="Transitions Breaking News"></div>
         </section>
 
-        <!-- Podium Général + Filtre par date -->
+        <!-- Grand Podium & Awards Combinés + Filtre par date -->
         <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div class="text-center space-y-3">
-                <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 flex items-center justify-center gap-2">
-                    <span>🏆</span> Le Grand Podium Général
-                </h2>
-                <p id="podium-subtitle" class="text-purple-200/70 text-sm">Basé sur le cumul total des points sur les 48 quiz</p>
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 flex items-center gap-2">
+                        <span>🏆</span> Grand Podium &amp; Awards
+                    </h2>
+                    <p id="podium-subtitle" class="text-purple-200/75 text-sm mt-1">
+                        Basé sur le cumul total des points sur les 48 quiz
+                    </p>
+                </div>
 
-                <div class="flex justify-center pt-1">
-                    <div id="session-filter" class="inline-flex flex-wrap justify-center rounded-2xl bg-black/30 p-1 border border-white/15">
-                        <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">Toutes (48)</button>
-                        <button onclick="setSessionFilter('2026-12-29')" data-session="2026-12-29" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">29 Déc. (10)</button>
-                        <button onclick="setSessionFilter('2026-12-28')" data-session="2026-12-28" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">28 Déc. (10)</button>
-                        <button onclick="setSessionFilter('2026-12-27')" data-session="2026-12-27" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">27 Déc. (11)</button>
-                        <button onclick="setSessionFilter('2026-12-26')" data-session="2026-12-26" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">26 Déc. (9)</button>
-                        <button onclick="setSessionFilter('2026-12-25')" data-session="2026-12-25" class="session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">25 Déc. (8)</button>
-                    </div>
+                <div id="session-filter" class="inline-flex flex-wrap rounded-2xl bg-black/30 p-1 border border-white/15">
+                    <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">Toutes (48)</button>
+                    <button onclick="setSessionFilter('2026-12-29')" data-session="2026-12-29" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">29 Déc.</button>
+                    <button onclick="setSessionFilter('2026-12-28')" data-session="2026-12-28" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">28 Déc.</button>
+                    <button onclick="setSessionFilter('2026-12-27')" data-session="2026-12-27" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">27 Déc.</button>
+                    <button onclick="setSessionFilter('2026-12-26')" data-session="2026-12-26" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">26 Déc.</button>
+                    <button onclick="setSessionFilter('2026-12-25')" data-session="2026-12-25" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">25 Déc.</button>
                 </div>
             </div>
 
-            <div id="podium-container" class="flex flex-col md:flex-row items-end justify-center gap-4 sm:gap-6 max-w-4xl mx-auto pt-4"></div>
-        </section>
+            <div id="podium-container" class="flex flex-col md:flex-row items-end justify-center gap-4 sm:gap-6 max-w-5xl mx-auto pt-2"></div>
 
-        <!-- Badges / Awards amusants -->
-        <section class="space-y-4">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 px-2">
-                <h2 class="text-2xl font-bold flex items-center gap-2">
-                    <span>🎖️</span> Les Awards de la Soirée
-                </h2>
-                <span id="awards-session-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200">
-                    Toutes les soirées
-                </span>
+            <div class="pt-2">
+                <div class="text-xs uppercase tracking-wider text-purple-200/70 font-semibold mb-3 px-1">
+                    Mentions spéciales de la sélection
+                </div>
+                <div id="mentions-container" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
             </div>
-            <div id="awards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- Classement Général Triable -->
@@ -616,7 +612,7 @@
         function renderSessionButtons() {
             document.querySelectorAll('.session-btn').forEach(btn => {
                 const active = btn.dataset.session === selectedSession;
-                btn.className = `session-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                btn.className = `session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     active ? 'tab-active' : 'text-purple-100 hover:bg-white/10'
                 }`;
             });
@@ -856,67 +852,24 @@
             if (!carouselPaused) startCarouselTimer();
         }
 
-        function renderPodium(quizzes, playersStats) {
+        function renderPodiumAndAwards(quizzes, playersStats) {
             const labels = {
-                'all': `Basé sur le cumul total des points sur les ${quizzes.length} quiz`,
-                '2026-12-29': 'Session du mardi 29 décembre 2026 (10 quiz)',
-                '2026-12-28': 'Session du lundi 28 décembre 2026 (10 quiz)',
-                '2026-12-27': 'Session du dimanche 27 décembre 2026 (11 quiz)',
-                '2026-12-26': 'Session du samedi 26 décembre 2026 (9 quiz)',
-                '2026-12-25': 'Session du vendredi 25 décembre 2026 (8 quiz)'
+                'all': `Cumul sur les ${quizzes.length} quiz (25–29 déc. 2026)`,
+                '2026-12-29': 'Mardi 29 décembre 2026 • 10 quiz',
+                '2026-12-28': 'Lundi 28 décembre 2026 • 10 quiz',
+                '2026-12-27': 'Dimanche 27 décembre 2026 • 11 quiz',
+                '2026-12-26': 'Samedi 26 décembre 2026 • 9 quiz',
+                '2026-12-25': 'Vendredi 25 décembre 2026 • 8 quiz'
             };
             document.getElementById('podium-subtitle').textContent = labels[selectedSession];
 
-            const [first, second, third] = [...playersStats].sort((a, b) => b.total - a.total).slice(0, 3);
-            document.getElementById('podium-container').innerHTML = `
-                <div class="podium-2 rounded-3xl p-5 w-full md:w-1/3 text-center order-2 md:order-1 transition transform hover:-translate-y-1">
-                    <div class="text-3xl mb-2">🥈</div>
-                    <div class="flex justify-center mb-2">${renderAvatar(second.nom, "w-16 h-16")}</div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">2ème place</div>
-                    <div class="font-fun text-2xl font-bold text-white mb-1">${second.nom}</div>
-                    <div class="text-3xl font-extrabold text-slate-100">${second.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-slate-300">pts</span></div>
-                    <div class="mt-3 pt-3 border-t border-white/10 text-xs text-slate-200/80 flex justify-around">
-                        <span>🏆 ${second.victoires} vict.</span>
-                        <span>🥇 ${second.podiums} pod.</span>
-                    </div>
-                </div>
+            const ranked = [...playersStats].sort((a, b) => b.total - a.total);
+            const [first, second, third] = ranked.slice(0, 3);
 
-                <div class="podium-1 rounded-3xl p-6 sm:p-7 w-full md:w-1/3 text-center order-1 md:order-2 md:pb-12 transition transform hover:-translate-y-2 relative">
-                    <div class="text-4xl sm:text-5xl mb-2 animate-float">👑</div>
-                    <div class="flex justify-center mb-3">${renderAvatar(first.nom, "w-20 h-20")}</div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Grand Champion</div>
-                    <div class="font-fun text-3xl font-bold text-white mb-1">${first.nom}</div>
-                    <div class="text-4xl font-extrabold text-amber-300">${first.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-amber-100">pts</span></div>
-                    <div class="mt-4 pt-3 border-t border-amber-300/30 text-xs text-amber-100 flex justify-around">
-                        <span>🏆 ${first.victoires} vict.</span>
-                        <span>🥇 ${first.podiums} pod.</span>
-                    </div>
-                </div>
-
-                <div class="podium-3 rounded-3xl p-5 w-full md:w-1/3 text-center order-3 transition transform hover:-translate-y-1">
-                    <div class="text-3xl mb-2">🥉</div>
-                    <div class="flex justify-center mb-2">${renderAvatar(third.nom, "w-16 h-16")}</div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-1">3ème place</div>
-                    <div class="font-fun text-2xl font-bold text-white mb-1">${third.nom}</div>
-                    <div class="text-3xl font-extrabold text-amber-100">${third.total.toLocaleString('fr-FR')} <span class="text-sm font-medium text-amber-200/70">pts</span></div>
-                    <div class="mt-3 pt-3 border-t border-white/10 text-xs text-amber-100/80 flex justify-around">
-                        <span>🏆 ${third.victoires} vict.</span>
-                        <span>🥇 ${third.podiums} pod.</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderAwards(quizzes, playersStats) {
-            const champ = [...playersStats].sort((a, b) => b.total - a.total)[0];
-            const bestScore = [...playersStats].sort((a, b) => b.max - a.max)[0];
-            const mostPodiums = [...playersStats].sort((a, b) => b.podiums - a.podiums || b.total - a.total)[0];
+            const bestScorePlayer = [...playersStats].sort((a, b) => b.max - a.max)[0];
             const mostConsistent = [...playersStats].sort((a, b) => a.ecartType - b.ecartType)[0];
-            const maxVict = Math.max(...playersStats.map(x => x.victoires));
-            const tieVictoires = playersStats.filter(p => p.victoires === maxVict);
             const biggestGap = [...playersStats].sort((a, b) => (b.max - b.min) - (a.max - a.min))[0];
 
-            // Plus gros écart de victoire sur un quiz de la soirée
             let biggestWin = { diff: 0, winner: "", quiz: "" };
             quizzes.forEach(q => {
                 const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
@@ -926,98 +879,85 @@
                 }
             });
 
-            const sessionMeta = {
-                'all': {
-                    badge: 'Toutes les soirées (48 quiz)',
-                    titles: ['Leader des Quiz', 'Score Stratosphérique', 'Serial Winners', 'Métronome', 'Abonné(e) au Podium', 'Montagnes Russes']
-                },
-                '2026-12-25': {
-                    badge: 'Noël • 25 Déc. (8 quiz)',
-                    titles: ['Roi du Sapin', 'Cadeau Bonus', 'Lutins Pressés', 'Boule de Neige Stable', 'Guirlande d’Or', 'Écart Sous le Gui']
-                },
-                '2026-12-26': {
-                    badge: 'Samedi • 26 Déc. (9 quiz)',
-                    titles: ['Patron du Samedi', 'Pic de Décibels', 'Maîtres du Dancefloor', 'Tempo Parfait', 'VIP Carré Or', 'Grand Écart Disco']
-                },
-                '2026-12-27': {
-                    badge: 'Dimanche • 27 Déc. (11 quiz)',
-                    titles: ['Reine du Dimanche', 'Note Stratosphérique', 'Enchaînement de Divas', 'Calme Olympien', 'Tapis Rouge', 'Amplitude XXL']
-                },
-                '2026-12-28': {
-                    badge: 'Lundi • 28 Déc. (10 quiz)',
-                    titles: ['Boss des Archives', 'Coup d’Éclat Rétro', 'Collectionneurs', 'Régularité 45 Tours', 'Podium Vinyle', 'Chute & Rebond']
-                },
-                '2026-12-29': {
-                    badge: 'Clôture • 29 Déc. (10 quiz)',
-                    titles: ['Roi du Final', 'Feu d’Artifice', 'Derniers Sacres', 'Sang-Froid Final', 'Bis Répétita', 'Grand Écart Final']
-                }
+            const badgesByPlayer = {};
+            playersList.forEach(p => badgesByPlayer[p] = []);
+            badgesByPlayer[first.nom].push(`👑 ${selectedSession === 'all' ? 'Leader' : 'Boss du jour'}`);
+            if (bestScorePlayer.max > 0) badgesByPlayer[bestScorePlayer.nom].push(`🚀 Record ${bestScorePlayer.max}`);
+            badgesByPlayer[mostConsistent.nom].push(`🎯 ±${mostConsistent.ecartType}`);
+
+            const renderStep = (player, place, medal, cardClass, orderClass, avatarSize, scoreClass) => {
+                const pills = (badgesByPlayer[player.nom] || []).slice(0, 2).map(b =>
+                    `<span class="px-2 py-0.5 rounded-full bg-black/35 border border-white/15 text-[11px] font-semibold text-amber-100 whitespace-nowrap">${b}</span>`
+                ).join('');
+
+                return `
+                    <div class="${cardClass} rounded-3xl p-5 sm:p-6 w-full md:w-1/3 text-center ${orderClass} transition transform hover:-translate-y-1">
+                        <div class="text-3xl mb-1.5">${medal}</div>
+                        <div class="flex justify-center mb-2">${renderAvatar(player.nom, avatarSize)}</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-purple-100/80">${place}</div>
+                        <div class="font-fun text-2xl font-bold text-white mt-0.5">${player.nom}</div>
+                        <div class="${scoreClass} font-extrabold mt-1">
+                            ${player.total.toLocaleString('fr-FR')} <span class="text-sm font-medium opacity-80">pts</span>
+                        </div>
+                        ${pills ? `<div class="flex flex-wrap justify-center gap-1.5 mt-3">${pills}</div>` : ''}
+                        <div class="mt-3 pt-3 border-t border-white/15 text-xs text-purple-100/85 flex justify-around">
+                            <span>🏆 ${player.victoires} vict.</span>
+                            <span>🥇 ${player.podiums} pod.</span>
+                            <span>Ø ${player.moyenne}</span>
+                        </div>
+                    </div>
+                `;
             };
 
-            const meta = sessionMeta[selectedSession] || sessionMeta['all'];
-            const badgeEl = document.getElementById('awards-session-badge');
-            if (badgeEl) badgeEl.textContent = meta.badge;
+            document.getElementById('podium-container').innerHTML =
+                renderStep(second, "2ème place", "🥈", "podium-2", "order-2 md:order-1", "w-16 h-16", "text-3xl text-slate-100") +
+                renderStep(first, "Grand Champion", "👑", "podium-1 md:pb-10", "order-1 md:order-2", "w-20 h-20", "text-4xl text-amber-300") +
+                renderStep(third, "3ème place", "🥉", "podium-3", "order-3", "w-16 h-16", "text-3xl text-amber-100");
 
-            const awards = [
+            const fourth = ranked[3];
+            const sessionMentionTitles = {
+                'all': ["Amplitude max", "Meilleur quiz", "Au pied du podium"],
+                '2026-12-25': ["Écart sous le gui", "Cadeau bonus", "Fauteuil chocolat"],
+                '2026-12-26': ["Grand écart disco", "Pic de décibels", "VIP carré or"],
+                '2026-12-27': ["Amplitude XXL", "Note stratosphérique", "Tapis rouge"],
+                '2026-12-28': ["Chute & rebond", "Coup d'éclat rétro", "Podium vinyle"],
+                '2026-12-29': ["Grand écart final", "Feu d'artifice", "Bis répétita"]
+            };
+            const mTitles = sessionMentionTitles[selectedSession] || sessionMentionTitles['all'];
+
+            const mentions = [
                 {
-                    emoji: "👑",
-                    titre: meta.titles[0],
-                    gagnant: champ.nom,
-                    desc: `En tête avec ${champ.total.toLocaleString('fr-FR')} points cumulés (${champ.moyenne} pts/quiz).`,
-                    border: "border-amber-400/40",
-                    bg: "from-amber-500/20 to-pink-500/10"
+                    emoji: "🎢",
+                    label: mTitles[0],
+                    who: biggestGap.nom,
+                    value: `${biggestGap.max - biggestGap.min} pts d'écart`
                 },
                 {
-                    emoji: "🚀",
-                    titre: meta.titles[1],
-                    gagnant: bestScore.nom,
-                    desc: `Record : ${bestScore.max} pts sur « ${bestScore.maxQuiz} ».`,
-                    border: "border-pink-400/40",
-                    bg: "from-pink-500/20 to-purple-500/10"
+                    emoji: "⚡",
+                    label: mTitles[1],
+                    who: selectedSession === 'all' ? bestScorePlayer.nom : biggestWin.winner,
+                    value: selectedSession === 'all'
+                        ? `${bestScorePlayer.max} pts • ${bestScorePlayer.maxQuiz}`
+                        : `+${biggestWin.diff} pts • ${biggestWin.quiz}`
                 },
                 {
-                    emoji: "🔥",
-                    titre: meta.titles[2],
-                    gagnant: tieVictoires.map(p => p.nom).join(" & "),
-                    desc: `${maxVict} victoire(s) sur ${quizzes.length} quiz joués.`,
-                    border: "border-purple-400/40",
-                    bg: "from-purple-500/20 to-indigo-500/10"
-                },
-                {
-                    emoji: "🎯",
-                    titre: meta.titles[3],
-                    gagnant: mostConsistent.nom,
-                    desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts).`,
-                    border: "border-sky-400/40",
-                    bg: "from-sky-500/20 to-cyan-500/10"
-                },
-                {
-                    emoji: "🥇",
-                    titre: meta.titles[4],
-                    gagnant: mostPodiums.nom,
-                    desc: `${mostPodiums.podiums} podium(s) sur ${quizzes.length} quiz.`,
-                    border: "border-emerald-400/40",
-                    bg: "from-emerald-500/20 to-teal-500/10"
-                },
-                {
-                    emoji: selectedSession === 'all' ? "🎢" : "⚡",
-                    titre: meta.titles[5],
-                    gagnant: selectedSession === 'all' ? biggestGap.nom : biggestWin.winner,
-                    desc: selectedSession === 'all'
-                        ? `Écart de ${biggestGap.max - biggestGap.min} pts (${biggestGap.min} à ${biggestGap.max}).`
-                        : `+${biggestWin.diff} pts d’avance sur « ${biggestWin.quiz} ».`,
-                    border: "border-orange-400/40",
-                    bg: "from-orange-500/20 to-rose-500/10"
+                    emoji: "🍫",
+                    label: mTitles[2],
+                    who: fourth ? fourth.nom : "—",
+                    value: fourth ? `${fourth.total.toLocaleString('fr-FR')} pts (#4)` : ""
                 }
             ];
 
-            document.getElementById('awards-container').innerHTML = awards.map(a => `
-                <div class="glass-card rounded-2xl p-5 border ${a.border} bg-gradient-to-br ${a.bg} flex items-start gap-4 transition hover:scale-[1.02]">
-                    <div class="text-4xl shrink-0">${a.emoji}</div>
-                    <div>
-                        <div class="text-xs font-bold uppercase tracking-wider text-purple-200/80">${a.titre}</div>
-                        <div class="font-fun text-xl font-bold text-white mt-0.5">${a.gagnant}</div>
-                        <div class="text-xs text-purple-100/75 mt-1 leading-relaxed">${a.desc}</div>
+            document.getElementById('mentions-container').innerHTML = mentions.map(m => `
+                <div class="rounded-2xl px-4 py-3 bg-black/25 border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-2xl shrink-0">${m.emoji}</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] uppercase tracking-wider text-purple-200/70 font-semibold">${m.label}</div>
+                            <div class="font-bold text-white truncate">${m.who}</div>
+                        </div>
                     </div>
+                    <div class="text-xs font-semibold text-amber-200 text-right shrink-0">${m.value}</div>
                 </div>
             `).join('');
         }
@@ -1169,8 +1109,7 @@
             renderNewsStrip();
             renderSessionButtons();
             renderFocusCarousel();
-            renderPodium(quizzes, stats);
-            renderAwards(quizzes, stats);
+            renderPodiumAndAwards(quizzes, stats);
             renderGeneralRanking(stats);
             renderQuizDetail(quizzes);
             renderMatrix(quizzes, stats);
