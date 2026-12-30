@@ -251,9 +251,14 @@
 
         <!-- Badges / Awards amusants -->
         <section class="space-y-4">
-            <h2 class="text-2xl font-bold px-2 flex items-center gap-2">
-                <span>🎖️</span> Les Awards de la Soirée
-            </h2>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 px-2">
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <span>🎖️</span> Les Awards de la Soirée
+                </h2>
+                <span id="awards-session-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200">
+                    Toutes les soirées
+                </span>
+            </div>
             <div id="awards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
@@ -911,13 +916,98 @@
             const tieVictoires = playersStats.filter(p => p.victoires === maxVict);
             const biggestGap = [...playersStats].sort((a, b) => (b.max - b.min) - (a.max - a.min))[0];
 
+            // Plus gros écart de victoire sur un quiz de la soirée
+            let biggestWin = { diff: 0, winner: "", quiz: "" };
+            quizzes.forEach(q => {
+                const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
+                const diff = sorted[0][1] - sorted[1][1];
+                if (diff > biggestWin.diff) {
+                    biggestWin = { diff, winner: sorted[0][0], quiz: q.titre };
+                }
+            });
+
+            const sessionMeta = {
+                'all': {
+                    badge: 'Toutes les soirées (48 quiz)',
+                    titles: ['Leader des Quiz', 'Score Stratosphérique', 'Serial Winners', 'Métronome', 'Abonné(e) au Podium', 'Montagnes Russes']
+                },
+                '2026-12-25': {
+                    badge: 'Noël • 25 Déc. (8 quiz)',
+                    titles: ['Roi du Sapin', 'Cadeau Bonus', 'Lutins Pressés', 'Boule de Neige Stable', 'Guirlande d’Or', 'Écart Sous le Gui']
+                },
+                '2026-12-26': {
+                    badge: 'Samedi • 26 Déc. (9 quiz)',
+                    titles: ['Patron du Samedi', 'Pic de Décibels', 'Maîtres du Dancefloor', 'Tempo Parfait', 'VIP Carré Or', 'Grand Écart Disco']
+                },
+                '2026-12-27': {
+                    badge: 'Dimanche • 27 Déc. (11 quiz)',
+                    titles: ['Reine du Dimanche', 'Note Stratosphérique', 'Enchaînement de Divas', 'Calme Olympien', 'Tapis Rouge', 'Amplitude XXL']
+                },
+                '2026-12-28': {
+                    badge: 'Lundi • 28 Déc. (10 quiz)',
+                    titles: ['Boss des Archives', 'Coup d’Éclat Rétro', 'Collectionneurs', 'Régularité 45 Tours', 'Podium Vinyle', 'Chute & Rebond']
+                },
+                '2026-12-29': {
+                    badge: 'Clôture • 29 Déc. (10 quiz)',
+                    titles: ['Roi du Final', 'Feu d’Artifice', 'Derniers Sacres', 'Sang-Froid Final', 'Bis Répétita', 'Grand Écart Final']
+                }
+            };
+
+            const meta = sessionMeta[selectedSession] || sessionMeta['all'];
+            const badgeEl = document.getElementById('awards-session-badge');
+            if (badgeEl) badgeEl.textContent = meta.badge;
+
             const awards = [
-                { emoji: "👑", titre: "Leader des Quiz", gagnant: champ.nom, desc: `En tête avec ${champ.total.toLocaleString('fr-FR')} points cumulés !`, border: "border-amber-400/40", bg: "from-amber-500/20 to-pink-500/10" },
-                { emoji: "🚀", titre: "Score Stratosphérique", gagnant: bestScore.nom, desc: `Record : ${bestScore.max} pts sur « ${bestScore.maxQuiz} » !`, border: "border-pink-400/40", bg: "from-pink-500/20 to-purple-500/10" },
-                { emoji: "🔥", titre: "Serial Winners", gagnant: tieVictoires.map(p => p.nom).join(" & "), desc: `${maxVict} victoire(s) sur ${quizzes.length} quiz joués !`, border: "border-purple-400/40", bg: "from-purple-500/20 to-indigo-500/10" },
-                { emoji: "🎯", titre: "Métronome", gagnant: mostConsistent.nom, desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts).`, border: "border-sky-400/40", bg: "from-sky-500/20 to-cyan-500/10" },
-                { emoji: "🥇", titre: "Abonné(e) au Podium", gagnant: mostPodiums.nom, desc: `${mostPodiums.podiums} podiums sur ${quizzes.length} quiz !`, border: "border-emerald-400/40", bg: "from-emerald-500/20 to-teal-500/10" },
-                { emoji: "🎢", titre: "Montagnes Russes", gagnant: biggestGap.nom, desc: `Écart de ${biggestGap.max - biggestGap.min} pts (${biggestGap.min} à ${biggestGap.max}).`, border: "border-orange-400/40", bg: "from-orange-500/20 to-rose-500/10" }
+                {
+                    emoji: "👑",
+                    titre: meta.titles[0],
+                    gagnant: champ.nom,
+                    desc: `En tête avec ${champ.total.toLocaleString('fr-FR')} points cumulés (${champ.moyenne} pts/quiz).`,
+                    border: "border-amber-400/40",
+                    bg: "from-amber-500/20 to-pink-500/10"
+                },
+                {
+                    emoji: "🚀",
+                    titre: meta.titles[1],
+                    gagnant: bestScore.nom,
+                    desc: `Record : ${bestScore.max} pts sur « ${bestScore.maxQuiz} ».`,
+                    border: "border-pink-400/40",
+                    bg: "from-pink-500/20 to-purple-500/10"
+                },
+                {
+                    emoji: "🔥",
+                    titre: meta.titles[2],
+                    gagnant: tieVictoires.map(p => p.nom).join(" & "),
+                    desc: `${maxVict} victoire(s) sur ${quizzes.length} quiz joués.`,
+                    border: "border-purple-400/40",
+                    bg: "from-purple-500/20 to-indigo-500/10"
+                },
+                {
+                    emoji: "🎯",
+                    titre: meta.titles[3],
+                    gagnant: mostConsistent.nom,
+                    desc: `Écart-type le plus faible (${mostConsistent.ecartType} pts).`,
+                    border: "border-sky-400/40",
+                    bg: "from-sky-500/20 to-cyan-500/10"
+                },
+                {
+                    emoji: "🥇",
+                    titre: meta.titles[4],
+                    gagnant: mostPodiums.nom,
+                    desc: `${mostPodiums.podiums} podium(s) sur ${quizzes.length} quiz.`,
+                    border: "border-emerald-400/40",
+                    bg: "from-emerald-500/20 to-teal-500/10"
+                },
+                {
+                    emoji: selectedSession === 'all' ? "🎢" : "⚡",
+                    titre: meta.titles[5],
+                    gagnant: selectedSession === 'all' ? biggestGap.nom : biggestWin.winner,
+                    desc: selectedSession === 'all'
+                        ? `Écart de ${biggestGap.max - biggestGap.min} pts (${biggestGap.min} à ${biggestGap.max}).`
+                        : `+${biggestWin.diff} pts d’avance sur « ${biggestWin.quiz} ».`,
+                    border: "border-orange-400/40",
+                    bg: "from-orange-500/20 to-rose-500/10"
+                }
             ];
 
             document.getElementById('awards-container').innerHTML = awards.map(a => `
