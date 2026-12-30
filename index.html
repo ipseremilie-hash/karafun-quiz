@@ -85,7 +85,7 @@
             display: flex;
             width: max-content;
             align-items: center;
-            animation: newsCrawl 62s linear infinite;
+            animation: newsCrawl 56s linear infinite;
             will-change: transform;
         }
         .news-strip:hover .news-strip-track,
@@ -97,7 +97,7 @@
             100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        /* Carrousel Breaking News slide par slide */
+        /* Carrousel Breaking News (2 cartes par page) */
         .slide-viewport {
             overflow: hidden;
             position: relative;
@@ -110,6 +110,16 @@
         .slide-item {
             min-width: 100%;
             box-sizing: border-box;
+        }
+        .slide-pair {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 1024px) {
+            .slide-pair {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
         @keyframes pulseLive {
             0%, 100% { opacity: 1; transform: scale(1); }
@@ -192,7 +202,7 @@
             </div>
         </header>
 
-        <!-- Bandeau Breaking News / Carrousel Slide par Slide -->
+        <!-- Bandeau Breaking News / Carrousel 2 cartes par page -->
         <section id="breaking-news-section" aria-label="Breaking News Focus Spéciaux" class="glass-card rounded-3xl p-4 sm:p-6 border border-rose-400/40 bg-gradient-to-r from-rose-950/60 via-purple-950/55 to-amber-950/55 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                 <div class="flex items-center gap-2.5">
@@ -201,17 +211,17 @@
                         Breaking News
                     </span>
                     <span id="slide-counter" class="text-xs sm:text-sm text-purple-100/85 font-semibold">
-                        Slide 1 / 6
+                        Page 1 / 3
                     </span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="prevSlide()" aria-label="Slide précédent" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+                    <button onclick="prevSlide()" aria-label="Page précédente" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
                         ◀
                     </button>
                     <button id="ticker-toggle-btn" onclick="toggleCarouselPause()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-amber-200 transition cursor-pointer">
                         ⏸️ Pause
                     </button>
-                    <button onclick="nextSlide()" aria-label="Slide suivant" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+                    <button onclick="nextSlide()" aria-label="Page suivante" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
                         ▶
                     </button>
                 </div>
@@ -407,13 +417,14 @@
             "Hugo leplusfort": "./hugo.jpeg"
         };
 
+        // Flash Info : mini-punchlines courtes et piquantes (distinctes des Breaking News)
         const newsStripItems = [
-            { tag: "LIONEL", text: "Le grand résistant des divas : il jure que c'est pas son truc, puis il pose 3 000 pts sur la table avant de s'éclipser à 600 pts au quiz d'après." },
-            { tag: "HUGO", text: "Zéro révision, 100 % karma : un coup il braque la banque à l'aveugle, le quiz suivant il demande l'asile politique dans les bas-fonds." },
-            { tag: "COCO", text: "La reine du suspense inutile : toujours bien placée pour faire peur, mais fidèle à son abonnement annuel au pied du podium." },
-            { tag: "ÉMILIE", text: "« Je connais pas » : son ouverture d'échecs préférée avant d'enterrer la salle — sauf les rares fois où le thème lui met un crochet du gauche." },
-            { tag: "JOJO", text: "Gardien du temple 45 tours : tant que ça sent la naphtaline chic il est intouchable, dès que ça bippe il coupe le son." },
-            { tag: "TOMTOM", text: "Le diesel turbo de la bande : quand il appuie sur le champignon (ABBA, Faisons la fête, Queen), personne ne lit plus la plaque." }
+            { tag: "LIONEL", text: "Déni de diva : il jure que c'est pas son truc, puis il pose 3 000 pts sur la table." },
+            { tag: "HUGO", text: "Zéro révision, 100 % karma : braquage à l'aveugle un soir, cave le lendemain." },
+            { tag: "COCO", text: "Abonnée VIP au pied du podium : le fauteuil chocolat a trouvé sa reine." },
+            { tag: "ÉMILIE", text: "« Je connais pas » : son ouverture d'échecs avant d'enterrer la salle." },
+            { tag: "JOJO", text: "Radar bloqué en 1975 : dès que ça bippe, le jukebox part en maintenance." },
+            { tag: "TOMTOM", text: "Arbitre sans badge : il siffle les hors-jeu pendant que les autres chantent faux." }
         ];
 
         const playersList = Object.keys(playerColors);
@@ -424,9 +435,9 @@
         let selectedQuizId = 39;
 
         let stripPaused = false;
-        const SLIDE_INTERVAL_MS = 7000;
+        const SLIDE_INTERVAL_MS = 7500;
         let currentSlide = 0;
-        let totalSlides = 6;
+        let totalSlides = 3;
         let carouselPaused = false;
         let carouselTimer = null;
 
@@ -469,7 +480,7 @@
             const track = document.getElementById('focus-carousel-track');
             const counter = document.getElementById('slide-counter');
             if (track) track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-            if (counter) counter.textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+            if (counter) counter.textContent = `Page ${currentSlide + 1} / ${totalSlides}`;
 
             document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
                 const active = idx === currentSlide;
@@ -606,229 +617,154 @@
         function renderFocusCarousel() {
             const globalStats = calculerStats(quizData).sort((a, b) => b.total - a.total);
 
-            // 1. Lionel
+            // Lionel : 2/2 sur les divas
             const divaIds = [21, 28];
-            const divaMatches = quizData.filter(q => divaIds.includes(q.id));
-            const divaBadges = divaMatches.map(q => {
+            const divaBadges = quizData.filter(q => divaIds.includes(q.id)).map(q => {
                 const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
                 const lionelScore = q.scores["Lionel"] ?? 0;
                 const runnerUp = sorted[0][0] === "Lionel" ? sorted[1] : sorted[0];
                 const diff = lionelScore - runnerUp[1];
-                return `<span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-amber-200 whitespace-nowrap">${q.emoji} ${q.titre} : <strong>${lionelScore.toLocaleString('fr-FR')} pts</strong> <span class="text-emerald-300">(+${diff} pts sur ${runnerUp[0]})</span></span>`;
+                return `<span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-amber-200 whitespace-nowrap">${q.emoji} ${q.titre} : <strong>${lionelScore.toLocaleString('fr-FR')}</strong> <span class="text-emerald-300">(+${diff})</span></span>`;
             }).join('');
 
-            // 2. Hugo
+            // Hugo : victoires au hasard
             const hugoWins = quizData.filter(q => Object.entries(q.scores).sort((a, b) => b[1] - a[1])[0][0] === "Hugo leplusfort");
             const hugoBadges = hugoWins.map(q => {
                 const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
                 const hugoScore = q.scores["Hugo leplusfort"];
                 const diff = hugoScore - sorted[1][1];
-                return `<span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-orange-200 whitespace-nowrap">${q.emoji} ${q.titre} : <strong>${hugoScore.toLocaleString('fr-FR')} pts</strong> <span class="text-emerald-300">(+${diff} pts sur ${sorted[1][0]})</span></span>`;
+                return `<span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-orange-200 whitespace-nowrap">${q.emoji} ${q.titre} : <strong>${hugoScore.toLocaleString('fr-FR')}</strong> <span class="text-emerald-300">(+${diff})</span></span>`;
             }).join('');
-            const hugoStats = globalStats.find(s => s.nom === "Hugo leplusfort");
-            const hugoPodiums = hugoStats ? hugoStats.podiums : 0;
 
-            // 3. Corinne (Coco)
+            // Coco : pied du podium
             const cocoIdx = globalStats.findIndex(s => s.nom === "Coco");
             const cocoStats = globalStats[cocoIdx];
             const aheadStats = cocoIdx > 0 ? globalStats[cocoIdx - 1] : null;
             const gapToAhead = aheadStats && cocoStats ? aheadStats.total - cocoStats.total : 0;
-            const fourthCount = quizData.filter(q => {
-                const sorted = Object.entries(q.scores).sort((a, b) => b[1] - a[1]);
-                return sorted[3] && sorted[3][0] === "Coco";
-            }).length;
+            const fourthCount = quizData.filter(q => Object.entries(q.scores).sort((a, b) => b[1] - a[1])[3]?.[0] === "Coco").length;
 
-            // 4. Émilie (Francis Cabrel)
+            // Émilie : Francis Cabrel
             const cabrelQuiz = quizData.find(q => q.id === 33);
             const cabrelSorted = Object.entries(cabrelQuiz.scores).sort((a, b) => b[1] - a[1]);
             const emilieCabrel = cabrelQuiz.scores["Émilie"];
             const cabrelGap = emilieCabrel - cabrelSorted[1][1];
 
-            // 5. Jojo (75 ans / yéyés)
+            // Jojo : Yéyés & 60s
             const yeyeQuiz = quizData.find(q => q.id === 18);
-            const yeyeSorted = Object.entries(yeyeQuiz.scores).sort((a, b) => b[1] - a[1]);
-            const jojoYeyeRank = yeyeSorted.findIndex(([nom]) => nom === "Jojo") + 1;
             const jojoYeyeScore = yeyeQuiz.scores["Jojo"];
             const decadesQuiz = quizData.find(q => q.id === 34);
             const jojo60s = decadesQuiz.scores["Jojo"];
 
+            const cardLionel = `
+                <article class="h-full rounded-2xl p-5 border border-amber-300/40 bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-purple-500/20 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("Lionel", "w-16 h-16")}
+                        <div class="mt-2 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">Diva malgré lui</div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                        <div class="font-fun text-lg sm:text-xl font-bold">💅 <span class="gradient-text">Lionel</span> • 2/2 sur les divas</div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-relaxed">
+                            Malgré son discours anti-divas, il rafle <strong class="text-amber-300">Mariah Carey</strong> et <strong class="text-amber-300">Céline Dion</strong> dès que les refrains montent.
+                        </p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold">${divaBadges}</div>
+                    </div>
+                </article>
+            `;
+
+            const cardHugo = `
+                <article class="h-full rounded-2xl p-5 border border-orange-400/40 bg-gradient-to-r from-orange-500/20 via-rose-500/20 to-amber-500/20 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("Hugo leplusfort", "w-16 h-16")}
+                        <div class="mt-2 px-2 py-0.5 rounded-full bg-orange-400/20 border border-orange-300/40 text-orange-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">13 ans • Roulette</div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                        <div class="font-fun text-lg sm:text-xl font-bold">🎲 <span class="gradient-text">Hugo</span> • Coups de poker</div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-relaxed">
+                            ${hugoWins.length} victoire(s) sur ${quizData.length} quiz : quand le tirage lui sourit, il creuse l'écart sans prévenir.
+                        </p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold">${hugoBadges}</div>
+                    </div>
+                </article>
+            `;
+
+            const cardCoco = `
+                <article class="h-full rounded-2xl p-5 border border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-500/20 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("Coco", "w-16 h-16")}
+                        <div class="mt-2 px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">Pied du podium</div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                        <div class="font-fun text-lg sm:text-xl font-bold">🧱 <span class="gradient-text">Coco</span> • ${fourthCount}x 4ème</div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-relaxed">
+                            Toujours dans le coup au général (${cocoStats.total.toLocaleString('fr-FR')} pts), mais bloquée à <strong class="text-emerald-300">${gapToAhead.toLocaleString('fr-FR')} pts</strong> de ${aheadStats ? aheadStats.nom : "la suite"}.
+                        </p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-emerald-200">Rang #${cocoIdx + 1}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-100">🍫 ${fourthCount} places au chocolat</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            const cardEmilie = `
+                <article class="h-full rounded-2xl p-5 border border-pink-400/40 bg-gradient-to-r from-pink-500/20 via-fuchsia-500/20 to-amber-500/20 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("Émilie", "w-16 h-16")}
+                        <div class="mt-2 px-2 py-0.5 rounded-full bg-pink-400/20 border border-pink-300/40 text-pink-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">Déni acoustique</div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                        <div class="font-fun text-lg sm:text-xl font-bold">🎸 <span class="gradient-text">Émilie</span> • +${cabrelGap} sur Cabrel</div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-relaxed">
+                            « Je connais pas Cabrel » avant d'aligner <strong class="text-pink-300">${emilieCabrel.toLocaleString('fr-FR')} pts</strong> et de laisser ${cabrelSorted[1][0]} derrière.
+                        </p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-pink-200">🎶 Francis Cabrel : <strong>${emilieCabrel}</strong></span>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            const cardJojo = `
+                <article class="h-full rounded-2xl p-5 border border-purple-400/40 bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-pink-500/20 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("Jojo", "w-16 h-16")}
+                        <div class="mt-2 px-2 py-0.5 rounded-full bg-purple-400/20 border border-purple-300/40 text-purple-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">75 ans • Yéyés</div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                        <div class="font-fun text-lg sm:text-xl font-bold">✌️ <span class="gradient-text">Jojo</span> • Archives 60s</div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-relaxed">
+                            Pic d'efficacité sur <strong class="text-purple-300">Salut les yéyés</strong> (${jojoYeyeScore} pts) et <strong class="text-indigo-200">Tubes des années 60</strong> (${jojo60s} pts).
+                        </p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-purple-200">✌️ Yéyés : <strong>${jojoYeyeScore}</strong></span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-indigo-200">☮️ 60s : <strong>${jojo60s}</strong></span>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            const cardTomtom = `
+                <article class="h-full rounded-2xl p-5 border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 via-sky-500/20 to-indigo-500/20 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="shrink-0 text-center">
+                        ${renderAvatar("tomtom", "w-16 h-16")}
+                        <div class="mt-2 px-2 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">Arbitre VAR</div>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                        <div class="font-fun text-lg sm:text-xl font-bold">📡 <span class="gradient-text">tomtom</span> • Salle VAR</div>
+                        <p class="text-purple-100/90 text-xs sm:text-sm leading-relaxed">
+                            Contrôle vidéo des contestations, cartons jaunes imaginaires et duplex Bretagne dès que le débat s'emballe.
+                        </p>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-cyan-200">🎧 Arrêt sur image actif</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+
             const slides = [
-                `
-                <div class="slide-item">
-                    <article class="rounded-2xl p-5 sm:p-6 border border-amber-300/40 bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-purple-500/20 flex flex-col sm:flex-row items-center gap-5">
-                        <div class="shrink-0 text-center">
-                            ${renderAvatar("Lionel", "w-20 h-20")}
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                Diva malgré lui
-                            </div>
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                                <span>💅</span> Focus Spécial : <span class="gradient-text">Lionel, Roi des Divas</span>
-                            </div>
-                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
-                                Officiellement, il n'est pas fan des divas. Officieusement, il a mis tout le monde d'accord sur
-                                <strong class="text-amber-300">Mariah Carey</strong> et <strong class="text-amber-300">Céline Dion</strong>.
-                                Comme quoi, les plus grandes histoires d'amour commencent dans le déni.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
-                                ${divaBadges}
-                                <span class="px-2.5 py-1 rounded-lg bg-pink-500/25 border border-pink-400/40 text-pink-100 whitespace-nowrap">
-                                    🎤 2/2 victoires en mode « j'écoute d'une oreille »
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                `,
-                `
-                <div class="slide-item">
-                    <article class="rounded-2xl p-5 sm:p-6 border border-orange-400/40 bg-gradient-to-r from-orange-500/20 via-rose-500/20 to-amber-500/20 flex flex-col sm:flex-row items-center gap-5">
-                        <div class="shrink-0 text-center">
-                            ${renderAvatar("Hugo leplusfort", "w-20 h-20")}
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-orange-400/20 border border-orange-300/40 text-orange-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                13 ans • Escroc du hasard
-                            </div>
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                                <span>🎲</span> Focus Spécial : <span class="gradient-text">Hugo, l'Escroc de la Roulette</span>
-                            </div>
-                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
-                                À 13 ans, la culture musicale c'est optionnel : quand tout le monde cherche la logique,
-                                <strong class="text-orange-300">Hugo leplusfort</strong> clique au pif et arrive quand même à rafler
-                                des quiz entiers sur un pur alignement des planètes. Commission d'enquête ouverte.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
-                                ${hugoBadges}
-                                <span class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-400/40 text-orange-100 whitespace-nowrap">
-                                    🎰 ${hugoWins.length} victoire(s) &amp; ${hugoPodiums} podium(s) sur ${quizData.length} quiz (taux de fraude estimé : 100%)
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                `,
-                `
-                <div class="slide-item">
-                    <article class="rounded-2xl p-5 sm:p-6 border border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-500/20 flex flex-col sm:flex-row items-center gap-5">
-                        <div class="shrink-0 text-center">
-                            ${renderAvatar("Coco", "w-20 h-20")}
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                Éternelle 4ème
-                            </div>
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                                <span>🧱</span> Focus Spécial : <span class="gradient-text">Corinne (Coco), Reine du Pied du Podium</span>
-                            </div>
-                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
-                                Toujours là, jamais loin du bronze, mais impossible de doubler <strong class="text-emerald-300">${aheadStats ? aheadStats.nom : "le podium"}</strong> au général.
-                                Le fauteuil chocolat a officiellement trouvé sa propriétaire.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
-                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-emerald-200 whitespace-nowrap">
-                                    📊 Rang #${cocoIdx + 1} • ${cocoStats ? cocoStats.total.toLocaleString('fr-FR') : 0} pts
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-cyan-200 whitespace-nowrap">
-                                    🔭 ${gapToAhead.toLocaleString('fr-FR')} pts derrière ${aheadStats ? aheadStats.nom : "le Top 3"}
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-100 whitespace-nowrap">
-                                    🍫 ${fourthCount}x 4ème sur ${quizData.length} quiz
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                `,
-                `
-                <div class="slide-item">
-                    <article class="rounded-2xl p-5 sm:p-6 border border-pink-400/40 bg-gradient-to-r from-pink-500/20 via-fuchsia-500/20 to-amber-500/20 flex flex-col sm:flex-row items-center gap-5">
-                        <div class="shrink-0 text-center">
-                            ${renderAvatar("Émilie", "w-20 h-20")}
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-pink-400/20 border border-pink-300/40 text-pink-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                Déni acoustique
-                            </div>
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                                <span>🎸</span> Focus Spécial : <span class="gradient-text">Émilie, experte en « Cabrel ? Connais pas »</span>
-                            </div>
-                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
-                                « Je ne connais absolument pas Francis Cabrel ! » dit-elle avant de coller
-                                <strong class="text-pink-300">+${cabrelGap} pts</strong> à la concurrence sur son propre répertoire.
-                                L'instinct de survie version Astérix.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
-                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-pink-200 whitespace-nowrap">
-                                    🎶 Francis Cabrel : <strong>${emilieCabrel.toLocaleString('fr-FR')} pts</strong> <span class="text-emerald-300">(+${cabrelGap} sur ${cabrelSorted[1][0]})</span>
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg bg-pink-500/25 border border-pink-400/40 text-pink-100 whitespace-nowrap">
-                                    🕵️ 100% d'ignorance revendiquée, 1er au classement
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                `,
-                `
-                <div class="slide-item">
-                    <article class="rounded-2xl p-5 sm:p-6 border border-purple-400/40 bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-pink-500/20 flex flex-col sm:flex-row items-center gap-5">
-                        <div class="shrink-0 text-center">
-                            ${renderAvatar("Jojo", "w-20 h-20")}
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-purple-400/20 border border-purple-300/40 text-purple-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                75 ans • Team Yéyés
-                            </div>
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                                <span>✌️</span> Focus Spécial : <span class="gradient-text">Jojo, 75 ans au compteur Yéyé</span>
-                            </div>
-                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
-                                À 75 ans, le radar musical de <strong class="text-purple-300">Jojo</strong> ne s'allume vraiment
-                                que quand ça sent le 45 tours, le twist et les yéyés. Pour le reste, le jukebox est en maintenance.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
-                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-purple-200 whitespace-nowrap">
-                                    ✌️ Salut les yéyés : <strong>${jojoYeyeScore.toLocaleString('fr-FR')} pts</strong> (#${jojoYeyeRank})
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-indigo-200 whitespace-nowrap">
-                                    ☮️ Tubes des années 60 : <strong>${jojo60s.toLocaleString('fr-FR')} pts</strong>
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                `,
-                `
-                <div class="slide-item">
-                    <article class="rounded-2xl p-5 sm:p-6 border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 via-sky-500/20 to-indigo-500/20 flex flex-col sm:flex-row items-center gap-5">
-                        <div class="shrink-0 text-center">
-                            ${renderAvatar("tomtom", "w-20 h-20")}
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-                                Tonton • VAR
-                            </div>
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
-                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                                <span>📡</span> Focus Spécial : <span class="gradient-text">tomtom, Arbitre de la VAR</span>
-                            </div>
-                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
-                                Quand le classement s'enflamme, <strong class="text-cyan-300">tomtom</strong> garde le sifflet :
-                                il vérifie les hors-jeu, réclame l'arrêt sur image et met tout le monde d'accord sur le dancefloor.
-                            </p>
-                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
-                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-cyan-200 whitespace-nowrap">
-                                    🎧 Contrôle vidéo &amp; cartons jaunes activés
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/25 border border-cyan-400/40 text-cyan-100 whitespace-nowrap">
-                                    📺 Accréditation presse : Duplex Bretagne
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                `
+                `<div class="slide-item"><div class="slide-pair">${cardLionel}${cardHugo}</div></div>`,
+                `<div class="slide-item"><div class="slide-pair">${cardCoco}${cardEmilie}</div></div>`,
+                `<div class="slide-item"><div class="slide-pair">${cardJojo}${cardTomtom}</div></div>`
             ];
 
             totalSlides = slides.length;
@@ -836,7 +772,7 @@
 
             document.getElementById('focus-carousel-track').innerHTML = slides.join('');
             document.getElementById('carousel-dots').innerHTML = slides.map((_, idx) => `
-                <button type="button" role="tab" aria-label="Aller au slide ${idx + 1}" onclick="goToSlide(${idx})" class="carousel-dot h-2.5 rounded-full transition-all cursor-pointer"></button>
+                <button type="button" role="tab" aria-label="Aller à la page ${idx + 1}" onclick="goToSlide(${idx})" class="carousel-dot h-2.5 rounded-full transition-all cursor-pointer"></button>
             `).join('');
 
             setupCarouselHoverPause();
