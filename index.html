@@ -66,6 +66,30 @@
             border-color: transparent;
         }
 
+        /* Bandeau info continu style chaîne d'info */
+        .news-strip-viewport {
+            overflow: hidden;
+            position: relative;
+            flex: 1;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        }
+        .news-strip-track {
+            display: flex;
+            width: max-content;
+            align-items: center;
+            animation: newsCrawl 62s linear infinite;
+            will-change: transform;
+        }
+        .news-strip:hover .news-strip-track,
+        .news-strip-track.is-paused {
+            animation-play-state: paused;
+        }
+        @keyframes newsCrawl {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
         /* Carrousel Breaking News slide par slide */
         .slide-viewport {
             overflow: hidden;
@@ -115,6 +139,20 @@
 <body class="p-4 sm:p-6 md:p-8 antialiased selection:bg-pink-500 selection:text-white">
 
     <div class="max-w-7xl mx-auto space-y-8">
+        <!-- Bandeau Info Continu (style chaîne d'info) -->
+        <div class="news-strip rounded-2xl overflow-hidden border border-rose-500/50 bg-slate-950/90 shadow-lg shadow-rose-950/50 flex items-stretch">
+            <div class="shrink-0 bg-rose-600 px-3.5 sm:px-4 py-2.5 flex items-center gap-2 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider text-white z-10">
+                <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+                <span>Flash Info</span>
+            </div>
+            <div class="news-strip-viewport py-2.5">
+                <div id="news-strip-track" class="news-strip-track text-xs sm:text-sm font-medium text-purple-100"></div>
+            </div>
+            <button id="strip-toggle-btn" onclick="toggleStripPause()" class="shrink-0 px-3 bg-white/5 hover:bg-white/15 border-l border-white/10 text-xs font-semibold text-amber-200 transition cursor-pointer">
+                ⏸️
+            </button>
+        </div>
+
         <!-- En-tête festif -->
         <header class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -156,7 +194,7 @@
                         Breaking News
                     </span>
                     <span id="slide-counter" class="text-xs sm:text-sm text-purple-100/85 font-semibold">
-                        Slide 1 / 5
+                        Slide 1 / 6
                     </span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -362,6 +400,15 @@
             "Hugo leplusfort": "./hugo.jpeg"
         };
 
+        const newsStripItems = [
+            { tag: "LIONEL", text: "Le grand résistant des divas : il jure que c'est pas son truc, puis il pose 3 000 pts sur la table avant de s'éclipser à 600 pts au quiz d'après." },
+            { tag: "HUGO", text: "Zéro révision, 100 % karma : un coup il braque la banque à l'aveugle, le quiz suivant il demande l'asile politique dans les bas-fonds." },
+            { tag: "COCO", text: "La reine du suspense inutile : toujours bien placée pour faire peur, mais fidèle à son abonnement annuel au pied du podium." },
+            { tag: "ÉMILIE", text: "« Je connais pas » : son ouverture d'échecs préférée avant d'enterrer la salle — sauf les rares fois où le thème lui met un crochet du gauche." },
+            { tag: "JOJO", text: "Gardien du temple 45 tours : tant que ça sent la naphtaline chic il est intouchable, dès que ça bippe il coupe le son." },
+            { tag: "THOMAS • VAR", text: "L'arbitre sans badge qui n'a pas marqué un point mais qui a déjà annulé trois victoires morales au ralenti." }
+        ];
+
         const playersList = Object.keys(playerColors);
 
         let selectedSession = 'all';
@@ -369,11 +416,33 @@
         let currentSortDir = 'desc';
         let selectedQuizId = 39;
 
+        let stripPaused = false;
         const SLIDE_INTERVAL_MS = 7000;
         let currentSlide = 0;
-        let totalSlides = 5;
+        let totalSlides = 6;
         let carouselPaused = false;
         let carouselTimer = null;
+
+        function renderNewsStrip() {
+            const track = document.getElementById('news-strip-track');
+            if (!track) return;
+            const segment = newsStripItems.map(item => `
+                <span class="inline-flex items-center gap-2.5 px-4 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[11px] font-extrabold tracking-wide">${item.tag}</span>
+                    <span>${item.text}</span>
+                    <span class="text-rose-400 font-black ml-3">///</span>
+                </span>
+            `).join('');
+            track.innerHTML = segment + segment;
+        }
+
+        function toggleStripPause() {
+            stripPaused = !stripPaused;
+            const track = document.getElementById('news-strip-track');
+            const btn = document.getElementById('strip-toggle-btn');
+            if (track) track.classList.toggle('is-paused', stripPaused);
+            if (btn) btn.textContent = stripPaused ? '▶️' : '⏸️';
+        }
 
         function getFilteredQuizzes() {
             if (selectedSession === 'all') return quizData;
@@ -723,6 +792,39 @@
                         </div>
                     </article>
                 </div>
+                `,
+                `
+                <div class="slide-item">
+                    <article class="rounded-2xl p-5 sm:p-6 border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 via-sky-500/20 to-indigo-500/20 flex flex-col sm:flex-row items-center gap-5">
+                        <div class="shrink-0 text-center">
+                            <span class="relative inline-flex items-center justify-center w-20 h-20 rounded-full overflow-hidden shrink-0 border-2 shadow-md" style="border-color: #22d3ee; background-color: #22d3ee33;">
+                                <img src="./thomas.jpeg" alt="Avatar Thomas" class="w-full h-full object-cover"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <span class="hidden w-full h-full items-center justify-center text-xl font-extrabold text-white">T</span>
+                            </span>
+                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                                Tonton • VAR
+                            </div>
+                        </div>
+                        <div class="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+                            <div class="font-fun text-xl sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
+                                <span>📡</span> Focus Spécial : <span class="gradient-text">Thomas (Tonton), Arbitre de la VAR</span>
+                            </div>
+                            <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed">
+                                Pas besoin d'être sur la feuille de scores pour régner sur la salle : <strong class="text-cyan-300">Tonton Thomas</strong>
+                                vérifie les hors-jeu, réclame l'arrêt sur image et juge chaque excuse familiale avec une mauvaise foi olympique.
+                            </p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-semibold pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-cyan-200 whitespace-nowrap">
+                                    🎧 0 pt encaissé, 100 % de cartons jaunes
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/25 border border-cyan-400/40 text-cyan-100 whitespace-nowrap">
+                                    📺 Accréditation presse : Duplex Bretagne
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
                 `
             ];
 
@@ -964,6 +1066,7 @@
         function renderAll() {
             const quizzes = getFilteredQuizzes();
             const stats = calculerStats(quizzes);
+            renderNewsStrip();
             renderSessionButtons();
             renderFocusCarousel();
             renderPodium(quizzes, stats);
