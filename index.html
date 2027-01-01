@@ -37,6 +37,7 @@
             border: 1px solid rgba(255, 255, 255, 0.18);
         }
         #quiz-detail-content,
+        #battle-detail-content,
         .overflow-x-auto {
             background-color: rgba(18, 6, 34, 0.48);
             border-radius: 16px;
@@ -177,13 +178,13 @@
 
             <div class="text-center md:text-left relative z-10">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold uppercase tracking-wider mb-3">
-                    🎤 Historique KaraFun • 25 au 30 Déc. 2026
+                    🎤 Historique KaraFun • 25 au 31 Déc. 2026
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-2">
                     La Grande Soirée <span class="gradient-text">Quiz KaraFun</span>
                 </h1>
                 <p class="text-purple-200/80 text-sm sm:text-base max-w-xl">
-                    58 quiz endiablés sur 6 soirées, 6 joueurs au taquet et des scores mémorables. Filtrez par session au niveau du podium ou comparez tout l'historique !
+                    63 quiz endiablés sur 7 soirées, 6 joueurs au taquet et une section Battle Karaoké à part. Filtrez par session au niveau du podium ou comparez tout l'historique !
                 </p>
             </div>
 
@@ -234,12 +235,13 @@
                         <span>🏆</span> Grand Podium &amp; Awards
                     </h2>
                     <p id="podium-subtitle" class="text-purple-200/75 text-sm mt-1">
-                        Basé sur le cumul total des points sur les 58 quiz
+                        Basé sur le cumul total des points sur les 63 quiz
                     </p>
                 </div>
 
                 <div id="session-filter" class="inline-flex flex-wrap rounded-2xl bg-black/30 p-1 border border-white/15">
-                    <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">Toutes (58)</button>
+                    <button onclick="setSessionFilter('all')" data-session="all" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">Toutes (63)</button>
+                    <button onclick="setSessionFilter('2026-12-31')" data-session="2026-12-31" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">31 Déc. (5)</button>
                     <button onclick="setSessionFilter('2026-12-30')" data-session="2026-12-30" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">30 Déc. (10)</button>
                     <button onclick="setSessionFilter('2026-12-29')" data-session="2026-12-29" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">29 Déc. (10)</button>
                     <button onclick="setSessionFilter('2026-12-28')" data-session="2026-12-28" class="session-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">28 Déc. (10)</button>
@@ -314,6 +316,31 @@
             <div id="quiz-detail-content" class="bg-black/20 rounded-2xl p-5 sm:p-6 border border-white/10 space-y-4"></div>
         </section>
 
+        <!-- Section à part : Battle Karaoké (31 Déc. 2026) -->
+        <section id="battle-karaoke-section" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border border-pink-400/35">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/35 text-fuchsia-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                        🎙️ Bonus à part • Hors classement général Quiz
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-pink-300 flex items-center gap-2">
+                        <span>⚔️</span> Battle Karaoké (31 Déc. 2026)
+                    </h2>
+                    <p class="text-purple-200/75 text-sm mt-1">
+                        2 duels Femmes vs Hommes et 4 manches individuelles — comptabilisés uniquement ici.
+                    </p>
+                </div>
+                <div id="battle-summary-pills" class="flex flex-wrap gap-2 text-xs font-semibold"></div>
+            </div>
+
+            <div id="battle-overview-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+            <div class="space-y-4">
+                <div id="battle-tabs" class="flex flex-wrap gap-2"></div>
+                <div id="battle-detail-content" class="bg-black/20 rounded-2xl p-5 sm:p-6 border border-white/10 space-y-4"></div>
+            </div>
+        </section>
+
         <!-- Tableau croisé récapitulatif -->
         <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
             <div>
@@ -336,13 +363,13 @@
 
         <!-- Pied de page -->
         <footer id="footer-summary" class="text-center text-purple-200/50 text-xs pb-6">
-            Généré avec bonne humeur à partir de votre historique KaraFun • 58 quiz • 6 joueurs
+            Généré avec bonne humeur à partir de votre historique KaraFun • 63 quiz + Battle Karaoké à part • 6 joueurs
         </footer>
     </div>
 
     <script>
         // ==========================================
-        // 1. DONNÉES DES QUIZ KARAFUN (25 AU 30 DÉC. 2026)
+        // 1. DONNÉES DES QUIZ KARAFUN (25 AU 31 DÉC. 2026)
         // ==========================================
         const quizData = [
             // 25 Décembre 2026
@@ -413,7 +440,71 @@
             { id: 55, date: "2026-12-30", titre: "Hits Pop Rigolos", emoji: "😜", scores: { "Lionel": 2170, "Émilie": 1887, "tomtom": 1763, "Coco": 1540, "Hugo leplusfort": 1310, "Jojo": 1030 } },
             { id: 56, date: "2026-12-30", titre: "Bandes originales de films", emoji: "🎬", scores: { "Émilie": 2017, "tomtom": 1625, "Coco": 1533, "Lionel": 1250, "Hugo leplusfort": 1025, "Jojo": 475 } },
             { id: 57, date: "2026-12-30", titre: "Crooners", emoji: "🎙️", scores: { "Lionel": 1650, "Hugo leplusfort": 880, "tomtom": 670, "Émilie": 665, "Jojo": 600, "Coco": 560 } },
-            { id: 58, date: "2026-12-30", titre: "Vanessa Paradis", emoji: "🦋", scores: { "Émilie": 1733, "Hugo leplusfort": 1400, "Coco": 1175, "tomtom": 1117, "Jojo": 1075, "Lionel": 1050 } }
+            { id: 58, date: "2026-12-30", titre: "Vanessa Paradis", emoji: "🦋", scores: { "Émilie": 1733, "Hugo leplusfort": 1400, "Coco": 1175, "tomtom": 1117, "Jojo": 1075, "Lionel": 1050 } },
+
+            // 31 Décembre 2026
+            { id: 59, date: "2026-12-31", titre: "Musique de films français", emoji: "🎞️", scores: { "Lionel": 2205, "Coco": 1875, "tomtom": 1854, "Émilie": 1767, "Jojo": 950, "Hugo leplusfort": 375 } },
+            { id: 60, date: "2026-12-31", titre: "Tubes des années 1930 et avant", emoji: "📻", scores: { "Lionel": 2530, "Coco": 2011, "Émilie": 1953, "tomtom": 1585, "Jojo": 1200, "Hugo leplusfort": 597 } },
+            { id: 61, date: "2026-12-31", titre: "Metallica", emoji: "⚡", scores: { "tomtom": 2200, "Coco": 825, "Jojo": 613, "Émilie": 288, "Hugo leplusfort": 150, "Lionel": 0 } },
+            { id: 62, date: "2026-12-31", titre: "Séries télévisées et émissions", emoji: "📺", scores: { "Jojo": 1671, "Hugo leplusfort": 1563, "Lionel": 1258, "Coco": 1167, "tomtom": 1075, "Émilie": 842 } },
+            { id: 63, date: "2026-12-31", titre: "Jeux Vidéo", emoji: "🕹️", scores: { "Hugo leplusfort": 2238, "Coco": 1388, "Lionel": 1313, "tomtom": 1050, "Émilie": 913, "Jojo": 400 } }
+        ];
+
+        // ==========================================
+        // 2. DONNÉES BATTLE KARAOKÉ (SECTION À PART)
+        // ==========================================
+        const battleTeamRounds = [
+            {
+                id: "team-1",
+                titre: "J'irai où tu iras",
+                artiste: "Céline Dion & Jean-Jacques Goldman",
+                emoji: "🎤",
+                teams: [
+                    { nom: "Équipe Jean-Jacques Goldman", camp: "hommes", score: 2751 },
+                    { nom: "Équipe Céline Dion", camp: "femmes", score: 2456 }
+                ]
+            },
+            {
+                id: "team-2",
+                titre: "J'ai encore rêvé d'elle",
+                artiste: "Il était une fois",
+                emoji: "✨",
+                teams: [
+                    { nom: "Équipe Richard Dewitte", camp: "hommes", score: 3336 },
+                    { nom: "Équipe Joëlle Mogensen", camp: "femmes", score: 2799 }
+                ]
+            }
+        ];
+
+        const battleSoloRounds = [
+            {
+                id: "solo-1",
+                titre: "Quand la musique est bonne",
+                artiste: "Jean-Jacques Goldman",
+                emoji: "🎸",
+                scores: { "tomtom": 3110, "Coco": 3055, "Jojo": 2838, "Hugo leplusfort": 2736, "Lionel": 2656, "Émilie": 2408 }
+            },
+            {
+                id: "solo-2",
+                titre: "Pour un flirt",
+                artiste: "Michel Delpech",
+                emoji: "💃",
+                scores: { "Hugo leplusfort": 5562, "tomtom": 5249, "Jojo": 5129, "Coco": 5068, "Lionel": 3886, "Émilie": 1637 }
+            },
+            {
+                id: "solo-3",
+                titre: "Les Corons",
+                artiste: "Pierre Bachelet",
+                emoji: "⛏️",
+                scores: { "Coco": 4841, "Hugo leplusfort": 4786, "Jojo": 4731, "tomtom": 4679, "Émilie": 4169, "Lionel": 1708 }
+            },
+            {
+                id: "solo-4",
+                titre: "On va s'aimer",
+                artiste: "Gilbert Montagné",
+                emoji: "🎹",
+                scores: { "Émilie": 2676, "Hugo leplusfort": 2305, "tomtom": 2278, "Lionel": 1856 }
+            }
         ];
 
         const playerColors = {
@@ -436,12 +527,12 @@
 
         // Flash Info : mini-punchlines courtes et piquantes (distinctes des Breaking News)
         const newsStripItems = [
-            { tag: "LIONEL", text: "Déni de diva : il jure que c'est pas son truc, puis il pose 3 000 pts sur la table." },
-           { tag: "HUGO", text: "« Y a même pas eu Fernande ! »" },
-            { tag: "JOJO", text: "Le jukebox a fini par se réveiller : Jojo décroche le podium (2e sur Brel et Renaud) !" },
+            { tag: "LIONEL • 0 PT", text: "Exploit historique sur Metallica : il a réussi à faire PIRE qu'Hugo (0 pt contre 150 pts pour le roi du pif)." },
+            { tag: "HUGO", text: "« Y a pas eu Fernande ! » : réclamation déposée chez Brel comme chez Brassens — puis il rafle Jeux Vidéo." },
+            { tag: "JOJO", text: "Le jukebox a fini par se réveiller : Jojo décroche le podium (1er sur Séries TV) !" },
             { tag: "COCO", text: "Abonnée VIP au pied du podium : le fauteuil chocolat a trouvé sa reine." },
             { tag: "ÉMILIE", text: "« Je connais pas » : son ouverture d'échecs avant d'enterrer la salle." },
-            { tag: "TOMTOM", text: "Arbitre sans badge : il siffle les hors-jeu pendant que les autres chantent faux." }
+            { tag: "TOMTOM", text: "Arbitre sans badge : il siffle les hors-jeu et repart avec le cumul du 31 décembre." }
         ];
 
         const playersList = Object.keys(playerColors);
@@ -449,7 +540,8 @@
         let selectedSession = 'all';
         let currentSortKey = 'total';
         let currentSortDir = 'desc';
-        let selectedQuizId = 49;
+        let selectedQuizId = 59;
+        let selectedBattleId = "team-1";
 
         let stripPaused = false;
         const SLIDE_INTERVAL_MS = 7500;
@@ -867,7 +959,8 @@
 
         function renderPodiumAndAwards(quizzes, playersStats) {
             const labels = {
-                'all': `Cumul sur les ${quizzes.length} quiz (25–30 déc. 2026)`,
+                'all': `Cumul sur les ${quizzes.length} quiz (25–31 déc. 2026)`,
+                '2026-12-31': 'Jeudi 31 décembre 2026 • 5 quiz',
                 '2026-12-30': 'Mercredi 30 décembre 2026 • 10 quiz',
                 '2026-12-29': 'Mardi 29 décembre 2026 • 10 quiz',
                 '2026-12-28': 'Lundi 28 décembre 2026 • 10 quiz',
@@ -931,6 +1024,7 @@
             const fourth = ranked[3];
             const sessionMentionTitles = {
                 'all': ["Amplitude max", "Meilleur quiz", "Au pied du podium"],
+                '2026-12-31': ["Grand écart du réveillon", "Coup de maître", "Fauteuil chocolat"],
                 '2026-12-30': ["Grand écart chanson", "Coup de maître", "Fauteuil chocolat"],
                 '2026-12-29': ["Grand écart final", "Feu d'artifice", "Bis répétita"],
                 '2026-12-28': ["Chute & rebond", "Coup d'éclat rétro", "Podium vinyle"],
@@ -1023,6 +1117,7 @@
         }
 
         function formatDateTag(dateStr) {
+            if (dateStr === '2026-12-31') return '31/12';
             if (dateStr === '2026-12-30') return '30/12';
             if (dateStr === '2026-12-29') return '29/12';
             if (dateStr === '2026-12-28') return '28/12';
@@ -1059,7 +1154,7 @@
                 </div>
                 <div class="space-y-3 pt-2">
                     ${sortedScores.map(([nom, pts], idx) => {
-                        const pct = Math.max(6, Math.round((pts / maxPts) * 100));
+                        const pct = maxPts > 0 ? Math.max(pts > 0 ? 6 : 0, Math.round((pts / maxPts) * 100)) : 0;
                         const color = playerColors[nom];
                         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
                         return `
@@ -1080,6 +1175,190 @@
                     }).join('')}
                 </div>
             `;
+        }
+
+        function selectBattle(id) {
+            selectedBattleId = id;
+            renderBattleKaraoke();
+        }
+
+        function renderBattleKaraoke() {
+            // 1. Bilan Femmes vs Hommes
+            let menTotal = 0;
+            let womenTotal = 0;
+            let menWins = 0;
+            let womenWins = 0;
+
+            battleTeamRounds.forEach(round => {
+                const menTeam = round.teams.find(t => t.camp === 'hommes');
+                const womenTeam = round.teams.find(t => t.camp === 'femmes');
+                if (menTeam) menTotal += menTeam.score;
+                if (womenTeam) womenTotal += womenTeam.score;
+                if (menTeam && womenTeam) {
+                    if (menTeam.score > womenTeam.score) menWins++;
+                    else if (womenTeam.score > menTeam.score) womenWins++;
+                }
+            });
+
+            // 2. Cumul Solo (4 manches)
+            const soloTotals = {};
+            const soloWins = {};
+            playersList.forEach(p => { soloTotals[p] = 0; soloWins[p] = 0; });
+
+            battleSoloRounds.forEach(round => {
+                const entries = Object.entries(round.scores).sort((a, b) => b[1] - a[1]);
+                entries.forEach(([nom, pts], idx) => {
+                    soloTotals[nom] += pts;
+                    if (idx === 0) soloWins[nom]++;
+                });
+            });
+
+            const soloRanked = Object.entries(soloTotals).sort((a, b) => b[1] - a[1]);
+            const soloLeader = soloRanked[0];
+
+            document.getElementById('battle-summary-pills').innerHTML = `
+                <span class="px-3 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200">
+                    👨 Hommes : ${menWins}–${womenWins} (${menTotal.toLocaleString('fr-FR')} pts)
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200">
+                    🥇 Solo leader : ${soloLeader[0]} (${soloLeader[1].toLocaleString('fr-FR')} pts)
+                </span>
+            `;
+
+            document.getElementById('battle-overview-grid').innerHTML = `
+                <div class="rounded-2xl p-5 bg-black/25 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-fun text-lg font-bold text-white">👥 Femmes vs Hommes (2 manches)</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/35">
+                            Victoire Hommes
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="rounded-xl p-3 bg-sky-500/15 border border-sky-400/30">
+                            <div class="text-xs uppercase text-sky-200 font-semibold">Hommes</div>
+                            <div class="font-fun text-2xl font-bold text-white mt-0.5">${menTotal.toLocaleString('fr-FR')}</div>
+                            <div class="text-[11px] text-sky-200/80">${menWins} manche(s) gagnée(s)</div>
+                        </div>
+                        <div class="rounded-xl p-3 bg-pink-500/15 border border-pink-400/30">
+                            <div class="text-xs uppercase text-pink-200 font-semibold">Femmes</div>
+                            <div class="font-fun text-2xl font-bold text-white mt-0.5">${womenTotal.toLocaleString('fr-FR')}</div>
+                            <div class="text-[11px] text-pink-200/80">${womenWins} manche(s) gagnée(s)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-5 bg-black/25 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-fun text-lg font-bold text-white">🎙️ Cumul Battle Solo (4 manches)</h3>
+                        <span class="text-xs text-purple-200/70">On va s'aimer : 4 joueurs</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        ${soloRanked.map(([nom, pts], idx) => `
+                            <div class="rounded-xl px-3 py-2 bg-white/5 border border-white/10 flex items-center gap-2">
+                                ${renderAvatar(nom, "w-7 h-7")}
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold truncate">${idx === 0 ? '👑 ' : ''}${nom}</div>
+                                    <div class="text-[11px] text-amber-200 font-semibold">${pts.toLocaleString('fr-FR')} pts</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const allRounds = [
+                ...battleTeamRounds.map(r => ({ ...r, type: 'team' })),
+                ...battleSoloRounds.map(r => ({ ...r, type: 'solo' }))
+            ];
+
+            document.getElementById('battle-tabs').innerHTML = allRounds.map(r => {
+                const isActive = r.id === selectedBattleId;
+                const tag = r.type === 'team' ? 'F vs H' : 'Solo';
+                return `
+                    <button onclick="selectBattle('${r.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer flex items-center gap-1.5 ${isActive ? 'tab-active' : 'bg-white/5 border-white/10 text-purple-100 hover:bg-white/10'}">
+                        <span>${r.emoji}</span>
+                        <span>${r.titre}</span>
+                        <span class="opacity-75 text-[11px]">(${tag})</span>
+                    </button>
+                `;
+            }).join('');
+
+            const current = allRounds.find(r => r.id === selectedBattleId) || allRounds[0];
+            const detailEl = document.getElementById('battle-detail-content');
+
+            if (current.type === 'team') {
+                const sortedTeams = [...current.teams].sort((a, b) => b.score - a.score);
+                const maxScore = sortedTeams[0].score;
+                const diff = sortedTeams[0].score - sortedTeams[1].score;
+                detailEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+                        <div>
+                            <h3 class="font-fun text-xl font-bold flex items-center gap-2">
+                                <span>${current.emoji}</span> ${current.titre}
+                            </h3>
+                            <div class="text-xs text-purple-200/70">${current.artiste} • Duel Femmes vs Hommes</div>
+                        </div>
+                        <span class="text-xs text-amber-300 font-semibold bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 w-fit">
+                            ${sortedTeams[0].nom} (+${diff} pts)
+                        </span>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        ${sortedTeams.map((t, idx) => {
+                            const pct = Math.max(8, Math.round((t.score / maxScore) * 100));
+                            const color = t.camp === 'hommes' ? '#38bdf8' : '#ff4da6';
+                            return `
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-sm items-center">
+                                        <span class="font-semibold">${idx === 0 ? '🥇' : '🥈'} ${t.nom}</span>
+                                        <span class="font-bold" style="color: ${color};">${t.score.toLocaleString('fr-FR')} pts</span>
+                                    </div>
+                                    <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${color};"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else {
+                const sortedSolo = Object.entries(current.scores).sort((a, b) => b[1] - a[1]);
+                const maxPts = sortedSolo[0][1];
+                detailEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+                        <div>
+                            <h3 class="font-fun text-xl font-bold flex items-center gap-2">
+                                <span>${current.emoji}</span> ${current.titre}
+                            </h3>
+                            <div class="text-xs text-purple-200/70">${current.artiste} • Manche Battle Solo</div>
+                        </div>
+                        <span class="text-xs text-amber-300 font-semibold bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/30 w-fit">
+                            Vainqueur : ${sortedSolo[0][0]} (${sortedSolo[0][1].toLocaleString('fr-FR')} pts)
+                        </span>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        ${sortedSolo.map(([nom, pts], idx) => {
+                            const pct = Math.max(6, Math.round((pts / maxPts) * 100));
+                            const color = playerColors[nom];
+                            const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+                            return `
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-sm items-center">
+                                        <span class="font-semibold flex items-center gap-2">
+                                            <span class="w-6 text-center">${medal}</span>
+                                            ${renderAvatar(nom, "w-7 h-7")}
+                                            <span>${nom}</span>
+                                        </span>
+                                        <span class="font-bold" style="color: ${color};">${pts.toLocaleString('fr-FR')} pts</span>
+                                    </div>
+                                    <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${color}; box-shadow: 0 0 10px ${color}80;"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
         }
 
         function renderMatrix(quizzes, playersStats) {
@@ -1128,9 +1407,10 @@
             renderPodiumAndAwards(quizzes, stats);
             renderGeneralRanking(stats);
             renderQuizDetail(quizzes);
+            renderBattleKaraoke();
             renderMatrix(quizzes, stats);
             document.getElementById('footer-summary').textContent =
-                `Généré avec bonne humeur à partir de votre historique KaraFun • ${quizzes.length} quiz affichés • 6 joueurs`;
+                `Généré avec bonne humeur à partir de votre historique KaraFun • ${quizzes.length} quiz affichés + Battle Karaoké à part • 6 joueurs`;
         }
 
         window.onload = function() {
